@@ -1,0 +1,51 @@
+{
+  "a11y": {
+    "skip": "Aller au contenu",
+    "language": "Langue"
+  },
+  "nav": {
+    "method": "La méthode",
+    "poles": "Les 5 pôles",
+    "stay": "12 jours",
+    "tunisia": "Tunisie",
+    "team": "L'équipe",
+    "contact": "Contact",
+    "open": "Ouvrir le menu",
+    "close": "Fermer le menu"
+  },
+  "footer": {
+    "tagline": "Cure de longévité et de réveil cognitif. 12 jours en Tunisie, dès 65 ans.",
+    "stay": "Le séjour",
+    "programme": "Programme 12 jours",
+    "poles": "Les 5 pôles",
+    "tunisia": "La Tunisie",
+    "team": "L'équipe",
+    "contact": "Contact",
+    "phone": "+216 00 000 000",
+    "email": "contact@solea-longevity.com",
+    "languages": "Échanges en français et en anglais",
+    "frame": "Cadre",
+    "frameBody": "Programme préventif conforme aux recommandations ICOPE de l'OMS, conduit par un médecin gériatre.",
+    "rights": "© 2026 Soléa Longevity, Tunis"
+  },
+  "form": {
+    "name": "Nom et prénom",
+    "namePlaceholder": "Marie Durand",
+    "email": "Adresse e-mail",
+    "emailPlaceholder": "marie.durand@email.fr",
+    "phone": "Téléphone",
+    "phonePlaceholder": "+33 6 00 00 00 00",
+    "about": "Ce formulaire concerne",
+    "self": "Moi-même",
+    "parent": "Un parent",
+    "couple": "Un couple",
+    "message": "Vos attentes (facultatif)",
+    "messagePlaceholder": "Mémoire, sommeil, mobilité, période souhaitée",
+    "submit": "Recevoir le programme",
+    "privacy": "Vos données servent uniquement à préparer notre réponse. L'envoi en ligne n'est pas encore ouvert.",
+    "success": "Merci. Votre message reste sur cette page : l'envoi automatique n'est pas encore branché. Pour être contacté, écrivez à contact@solea-longevity.com.",
+    "required": "Ce champ est nécessaire.",
+    "emailInvalid": "Indiquez une adresse e-mail valide.",
+    "phoneInvalid": "Indiquez un numéro de téléphone."
+  }
+}

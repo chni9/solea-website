@@ -1,0 +1,228 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: var(--font-playfair), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-source), "Segoe UI", sans-serif;
+  --font-label: var(--font-montserrat), "Segoe UI", sans-serif;
+
+  --color-cream: #fdfaf3;
+  --color-sand: #f6efe1;
+  --color-line: #eae0cd;
+  --color-sage: #3f5745;
+  --color-sage-deep: #42594a;
+  --color-sage-soft: #6c8a70;
+  --color-sage-mist: #e7efe3;
+  --color-ink: #3a3d3a;
+  --color-muted: #5c584f;
+  --color-brand: #2166a5;
+  --color-sky: #7eb6de;
+  --color-action: #2e6da0;
+  --color-clay: #c96736;
+  --color-clay-deep: #b0552b;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-cream);
+    color: var(--color-ink);
+    font-size: 1.125rem;
+    line-height: 1.65;
+  }
+
+  ::selection {
+    background: #d7e6c9;
+    color: var(--color-sage-deep);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 3px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(0.65rem);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes veil {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (min-width: 900px) {
+  .capacity-step {
+    margin-left: calc(var(--step) * 1.35rem);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .rise {
+    animation: rise 760ms cubic-bezier(0.32, 0.72, 0, 1) both;
+  }
+
+  .rise-2 {
+    animation-delay: 90ms;
+  }
+
+  .rise-3 {
+    animation-delay: 170ms;
+  }
+
+  .rise-4 {
+    animation-delay: 250ms;
+  }
+
+  .media-zoom {
+    transition: transform 800ms cubic-bezier(0.32, 0.72, 0, 1);
+  }
+
+  .group:hover .media-zoom {
+    transform: scale(1.03);
+  }
+
+  .lift {
+    transition:
+      transform 650ms cubic-bezier(0.32, 0.72, 0, 1),
+      box-shadow 650ms cubic-bezier(0.32, 0.72, 0, 1);
+  }
+
+  .lift:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 18px 36px -30px rgba(66, 89, 74, 0.6);
+  }
+
+  .btn-motion:hover {
+    transform: translateY(-1px);
+  }
+
+  .nav-link,
+  .more-link {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    background-size: 0 1px;
+    transition:
+      background-size 450ms cubic-bezier(0.32, 0.72, 0, 1),
+      color 450ms cubic-bezier(0.32, 0.72, 0, 1);
+  }
+
+  .nav-link:hover,
+  .group:hover .more-link,
+  .more-link:hover {
+    background-size: 100% 1px;
+  }
+
+  .row-hover {
+    transition: background-color 450ms cubic-bezier(0.32, 0.72, 0, 1);
+  }
+
+  .row-hover:hover {
+    background-color: color-mix(in srgb, var(--color-sand) 72%, transparent);
+  }
+
+  .step {
+    transition:
+      transform 650ms cubic-bezier(0.32, 0.72, 0, 1),
+      box-shadow 650ms cubic-bezier(0.32, 0.72, 0, 1);
+  }
+
+  .step:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 14px 28px -24px rgba(66, 89, 74, 0.55);
+  }
+
+  .logo-link {
+    transition: opacity 400ms cubic-bezier(0.32, 0.72, 0, 1);
+  }
+
+  .logo-link:hover {
+    opacity: 0.78;
+  }
+
+  .menu-panel {
+    animation: veil 280ms cubic-bezier(0.32, 0.72, 0, 1) both;
+  }
+
+  .menu-link {
+    animation: rise 520ms cubic-bezier(0.32, 0.72, 0, 1) both;
+  }
+
+  .menu-link:nth-child(1) {
+    animation-delay: 40ms;
+  }
+
+  .menu-link:nth-child(2) {
+    animation-delay: 80ms;
+  }
+
+  .menu-link:nth-child(3) {
+    animation-delay: 120ms;
+  }
+
+  .menu-link:nth-child(4) {
+    animation-delay: 160ms;
+  }
+
+  .menu-link:nth-child(5) {
+    animation-delay: 200ms;
+  }
+
+  .menu-link:nth-child(6) {
+    animation-delay: 240ms;
+  }
+
+  .note-in {
+    animation: rise 480ms cubic-bezier(0.32, 0.72, 0, 1) both;
+  }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal {
+      animation: rise 780ms cubic-bezier(0.32, 0.72, 0, 1) both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 26%;
+    }
+
+    .stagger > .reveal:nth-child(2) {
+      animation-range: entry 4% cover 30%;
+    }
+
+    .stagger > .reveal:nth-child(3) {
+      animation-range: entry 8% cover 34%;
+    }
+
+    .stagger > .reveal:nth-child(4) {
+      animation-range: entry 12% cover 38%;
+    }
+
+    .stagger > .reveal:nth-child(5) {
+      animation-range: entry 16% cover 42%;
+    }
+
+    .stagger > .reveal:nth-child(6) {
+      animation-range: entry 20% cover 46%;
+    }
+  }
+}

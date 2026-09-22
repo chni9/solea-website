@@ -1,0 +1,51 @@
+{
+  "a11y": {
+    "skip": "Skip to content",
+    "language": "Language"
+  },
+  "nav": {
+    "method": "The method",
+    "poles": "The 5 areas",
+    "stay": "12 days",
+    "tunisia": "Tunisia",
+    "team": "The team",
+    "contact": "Contact",
+    "open": "Open menu",
+    "close": "Close menu"
+  },
+  "footer": {
+    "tagline": "A longevity and cognitive-awakening stay. 12 days in Tunisia, from age 65.",
+    "stay": "The stay",
+    "programme": "12-day programme",
+    "poles": "The 5 areas",
+    "tunisia": "Tunisia",
+    "team": "The team",
+    "contact": "Contact",
+    "phone": "+216 00 000 000",
+    "email": "contact@solea-longevity.com",
+    "languages": "Conversations in French and English",
+    "frame": "Frame",
+    "frameBody": "A preventive programme aligned with the WHO ICOPE recommendations, led by a geriatrician.",
+    "rights": "© 2026 Soléa Longevity, Tunis"
+  },
+  "form": {
+    "name": "Full name",
+    "namePlaceholder": "Marie Durand",
+    "email": "Email address",
+    "emailPlaceholder": "marie.durand@email.fr",
+    "phone": "Phone",
+    "phonePlaceholder": "+33 6 00 00 00 00",
+    "about": "This form is about",
+    "self": "Myself",
+    "parent": "A parent",
+    "couple": "A couple",
+    "message": "What you hope for (optional)",
+    "messagePlaceholder": "Memory, sleep, mobility, preferred dates",
+    "submit": "Receive the programme",
+    "privacy": "Your details are used only to prepare our reply. Online sending is not open yet.",
+    "success": "Thank you. Your message stays on this page: automatic sending is not connected yet. To be contacted, write to contact@solea-longevity.com.",
+    "required": "This field is required.",
+    "emailInvalid": "Enter a valid email address.",
+    "phoneInvalid": "Enter a phone number."
+  }
+}
