@@ -3,15 +3,21 @@
 > Read before editing copy, routes, or photos. Transverse rules: `/AGENTS.md`.
 > Reference: `content/fr.ts`, `content/en.ts`, `content/types.ts`, `content/media.ts`, `messages/fr.json`, `messages/en.json`, `i18n/routing.ts`.
 
+## Runtime
+
+The public site reads Postgres on each request (`lib/content/load.ts`). `content/` and `messages/` seed an empty database. After that, edits happen in `/admin`. A missing photo still renders the sage `PhotoSlot` frame.
+
 ## Golden rules
 
 - Facts come from the mockup. A new clinical claim, price, or staff name is out of scope until a person provides it.
-- `content/fr.ts` and `content/en.ts` both satisfy `Catalog`. Change the type first, then both locales.
+- `content/fr.ts` and `content/en.ts` both satisfy `SourceCatalog`. Change that type first, then both locales. The live site reads `Catalog` from Postgres.
 - Chrome (nav, footer, form, skip link) lives in `messages/`. Long-form copy lives in the catalogs.
 - French URLs have no prefix. English uses `/en`. Slugs do not change with the locale.
 - Visible copy uses a hyphen or a comma. No em dash, no en dash.
 
 ## Add or edit a care area
+
+On a seeded database, add the pole in `/admin`. The steps below change the seed used when the database is empty.
 
 1. Add the slug to `poleSlugs` in `content/types.ts`.
 2. Add the same `Pole` object, including `mediaId`, to both catalogs.

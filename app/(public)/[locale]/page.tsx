@@ -10,11 +10,12 @@ type PageProps = {
 
 export async function generateMetadata({params}: PageProps): Promise<Metadata> {
   const {locale} = await params;
-  const catalog = getCatalog(locale);
+  const site = await getCatalog(locale);
+  if (!site) return {};
 
   return {
-    title: catalog.meta.homeTitle,
-    description: catalog.meta.homeDescription,
+    title: site.catalog.meta.homeTitle,
+    description: site.catalog.meta.homeDescription,
     alternates: languageAlternates("/"),
   };
 }
@@ -22,6 +23,8 @@ export async function generateMetadata({params}: PageProps): Promise<Metadata> {
 export default async function HomePage({params}: PageProps) {
   const {locale} = await params;
   setRequestLocale(locale);
+  const site = await getCatalog(locale);
+  if (!site) return null;
 
-  return <HomeView catalog={getCatalog(locale)} />;
+  return <HomeView catalog={site.catalog} photoUrl={site.photoUrl} />;
 }

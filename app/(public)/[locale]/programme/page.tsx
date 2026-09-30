@@ -10,11 +10,12 @@ type PageProps = {
 
 export async function generateMetadata({params}: PageProps): Promise<Metadata> {
   const {locale} = await params;
-  const catalog = getCatalog(locale);
+  const site = await getCatalog(locale);
+  if (!site) return {};
 
   return {
-    title: catalog.meta.programmeTitle,
-    description: catalog.meta.programmeDescription,
+    title: site.catalog.meta.programmeTitle,
+    description: site.catalog.meta.programmeDescription,
     alternates: languageAlternates("/programme"),
   };
 }
@@ -22,6 +23,8 @@ export async function generateMetadata({params}: PageProps): Promise<Metadata> {
 export default async function ProgrammePage({params}: PageProps) {
   const {locale} = await params;
   setRequestLocale(locale);
+  const site = await getCatalog(locale);
+  if (!site) return null;
 
-  return <ProgrammeView catalog={getCatalog(locale)} />;
+  return <ProgrammeView catalog={site.catalog} />;
 }

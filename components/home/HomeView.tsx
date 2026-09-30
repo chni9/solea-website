@@ -7,7 +7,13 @@ import {Link} from "@/i18n/navigation";
 const shell = "mx-auto w-full max-w-[1240px] px-5 min-[900px]:px-8";
 const title = "font-display text-[clamp(2.7rem,4.8vw,4rem)] leading-[1.08] tracking-[-0.025em] text-sage";
 
-export function HomeView({catalog}: {catalog: Catalog}) {
+export function HomeView({
+  catalog,
+  photoUrl,
+}: {
+  catalog: Catalog;
+  photoUrl: (id: string | null) => string | null;
+}) {
   const {hero, stats, method, polesSection, stay, technology, tunisia, trust, team, contact, poles} =
     catalog;
 
@@ -15,7 +21,7 @@ export function HomeView({catalog}: {catalog: Catalog}) {
     <main id="contenu">
       <section className="relative flex min-h-[calc(100dvh-4.5rem)] items-center overflow-hidden bg-sage-deep">
         <PhotoSlot
-          id="hero-coast"
+          src={photoUrl(hero.photoId)}
           caption={hero.photoCaption}
           captionPlacement="sr"
           priority
@@ -30,9 +36,9 @@ export function HomeView({catalog}: {catalog: Catalog}) {
         />
         <div className={`${shell} relative pb-14 pt-10`}>
           <ul className="rise flex flex-wrap gap-x-5 gap-y-2">
-            {hero.facts.map((fact) => (
+            {hero.facts.map((fact, index) => (
               <li
-                key={fact}
+                key={index}
                 className="border-l border-white/45 pl-5 font-label text-[0.72rem] font-semibold uppercase tracking-[0.22em] text-white first:border-l-0 first:pl-0"
               >
                 {fact}
@@ -54,8 +60,8 @@ export function HomeView({catalog}: {catalog: Catalog}) {
 
       <section className="border-b border-line bg-cream" aria-label={stats.map((item) => item.value).join(", ")}>
         <dl className={`${shell} stagger grid gap-8 py-8 min-[700px]:grid-cols-4`}>
-          {stats.map((item) => (
-            <div key={item.value} className="reveal">
+          {stats.map((item, index) => (
+            <div key={index} className="reveal">
               <dt className="font-display text-[1.7rem] text-sage">{item.value}</dt>
               <dd className="mt-1 font-label text-[0.68rem] font-semibold uppercase tracking-[0.16em] text-muted">
                 {item.label}
@@ -91,7 +97,7 @@ export function HomeView({catalog}: {catalog: Catalog}) {
             <ol className="stagger mt-8 grid gap-3">
               {method.capacities.map((capacity, index) => (
                 <li
-                  key={capacity.title}
+                  key={index}
                   className="step capacity-step reveal border-l-2 border-sage-soft bg-sand py-4 pr-5 pl-5"
                   style={{["--step" as string]: String(index)}}
                 >
@@ -122,7 +128,7 @@ export function HomeView({catalog}: {catalog: Catalog}) {
               >
                 <article className="lift group flex h-full flex-col overflow-hidden rounded-md bg-cream">
                   <PhotoSlot
-                    id={pole.mediaId}
+                    src={photoUrl(pole.photoId)}
                     caption=""
                     decorative
                     flush
@@ -154,9 +160,9 @@ export function HomeView({catalog}: {catalog: Catalog}) {
           <h2 className={`${title} max-w-[16ch]`}>{stay.title}</h2>
           <p className="mt-6 max-w-xl text-lg">{stay.lede}</p>
           <ol className="stagger mt-14 grid border-t-2 border-sage-soft min-[900px]:grid-cols-5">
-            {stay.phases.map((phase) => (
+            {stay.phases.map((phase, index) => (
               <li
-                key={phase.label}
+                key={index}
                 className="reveal row-hover border-b border-line py-7 min-[900px]:border-r min-[900px]:border-b-0 min-[900px]:px-5 min-[900px]:first:pl-0 min-[900px]:last:border-r-0"
               >
                 <p className="font-label text-[0.68rem] font-semibold uppercase tracking-[0.18em] text-muted">
@@ -179,8 +185,8 @@ export function HomeView({catalog}: {catalog: Catalog}) {
             <h2 className={title}>{technology.title}</h2>
             <p className="mt-6 max-w-xl text-lg">{technology.lede}</p>
             <div className="mt-10 grid gap-8">
-              {technology.tools.map((tool) => (
-                <div key={tool.title} className="border-t border-line pt-6">
+              {technology.tools.map((tool, index) => (
+                <div key={index} className="border-t border-line pt-6">
                   <h3 className="font-display text-3xl text-sage">{tool.title}</h3>
                   <p className="mt-3 max-w-lg">{tool.body}</p>
                 </div>
@@ -188,7 +194,7 @@ export function HomeView({catalog}: {catalog: Catalog}) {
             </div>
           </div>
           <PhotoSlot
-            id="biofeedback"
+            src={photoUrl(technology.photoId)}
             caption={technology.photoCaption}
             ratio="aspect-[4/5]"
             sizes="(min-width: 900px) 42vw, 100vw"
@@ -206,41 +212,43 @@ export function HomeView({catalog}: {catalog: Catalog}) {
           </h2>
           <p className="mt-6 max-w-2xl text-lg">{tunisia.lede}</p>
           <ul className="stagger mt-14 grid gap-10 min-[700px]:grid-cols-2 min-[1100px]:grid-cols-4">
-            {tunisia.points.map((point) => (
-              <li key={point.title} className="reveal border-t border-sky pt-5">
+            {tunisia.points.map((point, index) => (
+              <li key={index} className="reveal border-t border-sky pt-5">
                 <h3 className="font-display text-2xl text-sage">{point.title}</h3>
                 <p className="mt-3 text-base leading-relaxed">{point.body}</p>
               </li>
             ))}
           </ul>
-          <div className="stagger mt-14 grid gap-4 min-[900px]:grid-cols-12">
-            <PhotoSlot
-              id={tunisia.photos[0].mediaId}
-              caption={tunisia.photos[0].caption}
-              ratio="aspect-[4/5] min-[900px]:aspect-[5/4]"
-              className="reveal min-[900px]:col-span-7"
-              sizes="(min-width: 900px) 58vw, 100vw"
-            />
-            <div className="grid gap-4 min-[900px]:col-span-5">
-              {tunisia.photos.slice(1).map((photo) => (
-                <PhotoSlot
-                  key={photo.mediaId}
-                  id={photo.mediaId}
-                  caption={photo.caption}
-                  ratio="aspect-[16/10]"
-                  className="reveal"
-                  sizes="(min-width: 900px) 34vw, 100vw"
-                />
-              ))}
+          {tunisia.photos.length > 0 ? (
+            <div className="stagger mt-14 grid gap-4 min-[900px]:grid-cols-12">
+              <PhotoSlot
+                src={photoUrl(tunisia.photos[0].photoId)}
+                caption={tunisia.photos[0].caption}
+                ratio="aspect-[16/10]"
+                className="reveal min-[900px]:col-span-7"
+                sizes="(min-width: 900px) 58vw, 100vw"
+              />
+              <div className="grid gap-4 min-[900px]:col-span-5">
+                {tunisia.photos.slice(1).map((photo, index) => (
+                  <PhotoSlot
+                    key={index}
+                    src={photoUrl(photo.photoId)}
+                    caption={photo.caption}
+                    ratio="aspect-[16/10]"
+                    className="reveal"
+                    sizes="(min-width: 900px) 34vw, 100vw"
+                  />
+                ))}
+              </div>
             </div>
-          </div>
+          ) : null}
         </div>
       </section>
 
       <section className="group bg-sand py-24 min-[900px]:py-32">
         <div className={`${shell} grid items-center gap-14 min-[900px]:grid-cols-[0.82fr_1.18fr]`}>
           <PhotoSlot
-            id="doctor"
+            src={photoUrl(trust.photoId)}
             caption={trust.photoCaption}
             ratio="aspect-[4/5]"
             sizes="(min-width: 900px) 36vw, 100vw"
@@ -249,8 +257,8 @@ export function HomeView({catalog}: {catalog: Catalog}) {
             <h2 className={title}>{trust.title}</h2>
             <p className="mt-6 text-lg">{trust.lede}</p>
             <ul className="stagger mt-10">
-              {trust.points.map((point) => (
-                <li key={point.title} className="reveal border-t border-line py-5">
+              {trust.points.map((point, index) => (
+                <li key={index} className="reveal border-t border-line py-5">
                   <h3 className="font-display text-2xl text-sage">{point.title}</h3>
                   <p className="mt-2">{point.body}</p>
                 </li>
@@ -268,13 +276,13 @@ export function HomeView({catalog}: {catalog: Catalog}) {
           <h2 className={`${title} max-w-[16ch]`}>{team.title}</h2>
           <p className="mt-6 max-w-xl text-lg">{team.lede}</p>
           <ul className="stagger mt-12 max-w-3xl">
-            {team.members.map((member) => (
+            {team.members.map((member, index) => (
               <li
-                key={member.mediaId}
+                key={index}
                 className="reveal row-hover group grid grid-cols-[4.75rem_1fr] items-center gap-5 border-t border-line py-5"
               >
                 <PhotoSlot
-                  id={member.mediaId}
+                  src={photoUrl(member.photoId)}
                   caption={member.name}
                   decorative
                   ratio="aspect-square"
@@ -298,8 +306,8 @@ export function HomeView({catalog}: {catalog: Catalog}) {
             <h2 className={title}>{contact.title}</h2>
             <p className="mt-6 text-lg">{contact.lede}</p>
             <ul className="mt-8 max-w-md">
-              {contact.points.map((point) => (
-                <li key={point} className="border-t border-line py-4 text-lg">
+              {contact.points.map((point, index) => (
+                <li key={index} className="border-t border-line py-4 text-lg">
                   {point}
                 </li>
               ))}

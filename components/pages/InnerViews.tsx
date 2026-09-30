@@ -31,8 +31,8 @@ export function ProgrammeView({catalog}: {catalog: Catalog}) {
       <section className="py-16 min-[900px]:py-24">
         <div className="mx-auto w-full max-w-[860px] px-5 min-[900px]:px-8">
           <ol className="stagger border-l border-line pl-6">
-            {catalog.days.map((day) => (
-              <li key={day.label} className="reveal row-hover pb-10">
+            {catalog.days.map((day, index) => (
+              <li key={index} className="reveal row-hover pb-10">
                   <p className="font-label text-[0.68rem] font-semibold uppercase tracking-[0.18em] text-muted">
                     {day.label}
                   </p>
@@ -65,7 +65,15 @@ export function ProgrammeView({catalog}: {catalog: Catalog}) {
   );
 }
 
-export function PoleView({catalog, pole}: {catalog: Catalog; pole: Pole}) {
+export function PoleView({
+  catalog,
+  pole,
+  photoUrl,
+}: {
+  catalog: Catalog;
+  pole: Pole;
+  photoUrl: (id: string | null) => string | null;
+}) {
   const page = catalog.polePage;
   const index = catalog.poles.findIndex((item) => item.slug === pole.slug) + 1;
 
@@ -80,7 +88,7 @@ export function PoleView({catalog, pole}: {catalog: Catalog; pole: Pole}) {
             {page.back}
           </Link>
           <p className="mt-8 font-label text-[0.72rem] font-semibold uppercase tracking-[0.2em] text-muted">
-            {page.index.replace("{current}", String(index))}
+            {page.index.replaceAll("{current}", String(index)).replaceAll("{total}", String(catalog.poles.length))}
           </p>
           <h1 className="mt-4 max-w-[14ch] font-display text-[clamp(2.8rem,5vw,4.4rem)] leading-[1.05] tracking-[-0.03em] text-sage">
             {pole.title}
@@ -96,8 +104,8 @@ export function PoleView({catalog, pole}: {catalog: Catalog; pole: Pole}) {
               {page.sessions}
             </h2>
             <ul className="stagger mt-6">
-              {pole.sessions.map((session) => (
-                <li key={session.title} className="reveal row-hover border-t border-line py-5">
+              {pole.sessions.map((session, index) => (
+                <li key={index} className="reveal row-hover border-t border-line py-5">
                   <h3 className="font-display text-2xl text-sage">{session.title}</h3>
                   <p className="mt-2">{session.body}</p>
                 </li>
@@ -113,7 +121,7 @@ export function PoleView({catalog, pole}: {catalog: Catalog; pole: Pole}) {
           </div>
           <div>
             <PhotoSlot
-              id={pole.mediaId}
+              src={photoUrl(pole.photoId)}
               caption={pole.photoCaption}
               ratio="aspect-[4/3]"
               sizes="(min-width: 900px) 36vw, 100vw"

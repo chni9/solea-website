@@ -32,17 +32,19 @@ Exact versions live in `package.json`. Never add a dependency without updating i
 
 ## 4. Repo map
 
-- `app/[locale]/` — routes: `/`, `/programme`, `/poles/[slug]`
+- `app/[locale]/` — routes: `/`, `/programme`, `/poles/[slug]`, inside the `(public)` group
+- `app/(admin)/admin` — content backoffice
 - `components/home`, `components/pages` — page views
 - `components/site` — header, footer
 - `components/contact/ContactForm.tsx` — visual form, no request
 - `components/media/PhotoSlot.tsx` — photo frames
-- `content/` — FR and EN catalogs, media map
+- `content/` — FR and EN catalogs, media map. They seed an empty database. Live copy is Postgres.
 - `messages/` — nav, footer, form strings
 - `i18n/` — routing, navigation, request config
 - `proxy.ts` — locale routing
+- `Dockerfile`, `.dockerignore` — Coolify image build
 - `mockup/` — design source, not compiled
-- `docs/agent/` — playbooks. `docs/backlog.md` — later work
+- `docs/agent/` — playbooks (`deploy.md` for Coolify). `docs/backlog.md` — later work
 
 ## 5. Golden rules
 

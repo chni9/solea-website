@@ -1,0 +1,15 @@
+node_modules
+.next
+.git
+data
+.env*
+!.env.example
+mockup
+docs
+*.md
+.DS_Store
+*.log
+.vercel
+tsconfig.tsbuildinfo
+.cursor
+.claude

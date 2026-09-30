@@ -1,6 +1,6 @@
-import type {Catalog} from "./types";
+import type {SourceCatalog} from "./types";
 
-export const fr: Catalog = {
+export const fr: SourceCatalog = {
   meta: {
     siteName: "Soléa Longevity",
     homeTitle: "Cure de 12 jours en Tunisie",
@@ -16,7 +16,7 @@ export const fr: Catalog = {
     lede: "Bilan gériatrique à l'arrivée, cinq pôles de soin chaque jour, résultats chiffrés au départ.",
     primary: "Contact",
     secondary: "Le programme",
-    photoCaption: "Littoral tunisien",
+    photoCaption: "Les Orangers, Hammamet",
   },
   stats: [
     {value: "12 jours", label: "Séjour en Tunisie"},
@@ -82,7 +82,7 @@ export const fr: Catalog = {
   technology: {
     title: "Des progrès visibles à l'écran",
     lede: "Deux outils accompagnent le réveil cognitif. Ils produisent des courbes, et ces courbes partent avec vous.",
-    photoCaption: "Séance de biofeedback",
+    photoCaption: "Cohérence cardiaque",
     tools: [
       {
         title: "Cohérence cardiaque",
@@ -116,7 +116,7 @@ export const fr: Catalog = {
       },
     ],
     photos: [
-      {mediaId: "medina", caption: "Médina de Tunis"},
+      {mediaId: "medina", caption: "Sidi Bou Saïd"},
       {mediaId: "table", caption: "Table méditerranéenne"},
       {mediaId: "pines", caption: "Marche en pinède"},
     ],
@@ -174,7 +174,7 @@ export const fr: Catalog = {
   },
   polePage: {
     back: "Les 5 pôles",
-    index: "Pôle {current} sur 5",
+    index: "Pôle {current} sur {total}",
     sessions: "Les séances",
     brings: "Ce que vous rapportez",
     staff: "Encadrement",
@@ -295,7 +295,7 @@ export const fr: Catalog = {
         "Vos courbes de cohérence cardiaque, un protocole de respiration écrit et une routine de coucher.",
       staff: "Sophrologue et praticien biofeedback.",
       capacity: "Humeur : sommeil, lien social, moral.",
-      photoCaption: "Cohérence cardiaque",
+      photoCaption: "Chambre vue mer",
       mediaId: "pole-calm",
     },
     {
@@ -323,7 +323,7 @@ export const fr: Catalog = {
       outcome: "Votre récit de vie relié, remis en main propre le jour du départ.",
       staff: "Biographe, musicothérapeute et guide culturel.",
       capacity: "Vision, audition et lien social.",
-      photoCaption: "Récit de vie",
+      photoCaption: "Ruines de Carthage",
       mediaId: "pole-culture",
     },
   ],

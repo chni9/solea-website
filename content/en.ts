@@ -1,6 +1,6 @@
-import type {Catalog} from "./types";
+import type {SourceCatalog} from "./types";
 
-export const en: Catalog = {
+export const en: SourceCatalog = {
   meta: {
     siteName: "Soléa Longevity",
     homeTitle: "A 12-day stay in Tunisia",
@@ -16,7 +16,7 @@ export const en: Catalog = {
     lede: "A geriatric assessment on arrival, five areas of care each day, and measured results on departure.",
     primary: "Contact",
     secondary: "The programme",
-    photoCaption: "Tunisian coastline",
+    photoCaption: "Les Orangers, Hammamet",
   },
   stats: [
     {value: "12 days", label: "A stay in Tunisia"},
@@ -82,7 +82,7 @@ export const en: Catalog = {
   technology: {
     title: "Progress you can see on a screen",
     lede: "Two tools support cognitive awakening. They draw curves, and those curves leave with you.",
-    photoCaption: "A biofeedback session",
+    photoCaption: "Heart coherence",
     tools: [
       {
         title: "Heart coherence",
@@ -116,7 +116,7 @@ export const en: Catalog = {
       },
     ],
     photos: [
-      {mediaId: "medina", caption: "Medina of Tunis"},
+      {mediaId: "medina", caption: "Sidi Bou Said"},
       {mediaId: "table", caption: "Mediterranean table"},
       {mediaId: "pines", caption: "A walk in the pines"},
     ],
@@ -174,7 +174,7 @@ export const en: Catalog = {
   },
   polePage: {
     back: "The 5 areas",
-    index: "Area {current} of 5",
+    index: "Area {current} of {total}",
     sessions: "The sessions",
     brings: "What you take home",
     staff: "Supervision",
@@ -294,7 +294,7 @@ export const en: Catalog = {
       outcome: "Your heart-coherence curves, a written breathing protocol, and a bedtime routine.",
       staff: "A sophrologist and a biofeedback practitioner.",
       capacity: "Mood: sleep, social connection, morale.",
-      photoCaption: "Heart coherence",
+      photoCaption: "Sea-view room",
       mediaId: "pole-calm",
     },
     {
@@ -322,7 +322,7 @@ export const en: Catalog = {
       outcome: "Your bound life story, handed to you on the day of departure.",
       staff: "A biographer, a music therapist, and a cultural guide.",
       capacity: "Vision, hearing, and social connection.",
-      photoCaption: "Life story",
+      photoCaption: "The ruins of Carthage",
       mediaId: "pole-culture",
     },
   ],

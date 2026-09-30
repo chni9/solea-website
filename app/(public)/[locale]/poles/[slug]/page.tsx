@@ -1,35 +1,30 @@
 import type {Metadata} from "next";
 import {setRequestLocale} from "next-intl/server";
 import {PoleView} from "@/components/pages/InnerViews";
-import {getCatalog, getPole} from "@/content";
-import {poleSlugs} from "@/content/types";
-import {routing} from "@/i18n/routing";
+import {getPole} from "@/content";
 import {languageAlternates} from "@/lib/seo";
 
 type PageProps = {
   params: Promise<{locale: string; slug: string}>;
 };
 
-export function generateStaticParams() {
-  return routing.locales.flatMap((locale) =>
-    poleSlugs.map((slug) => ({locale, slug})),
-  );
-}
-
 export async function generateMetadata({params}: PageProps): Promise<Metadata> {
   const {locale, slug} = await params;
-  const pole = getPole(locale, slug);
+  const result = await getPole(locale, slug);
+  if (!result) return {};
 
   return {
-    title: pole.title,
-    description: pole.lede,
-    alternates: languageAlternates(`/poles/${pole.slug}`),
+    title: result.pole.title,
+    description: result.pole.lede,
+    alternates: languageAlternates(`/poles/${result.pole.slug}`),
   };
 }
 
 export default async function PolePage({params}: PageProps) {
   const {locale, slug} = await params;
   setRequestLocale(locale);
+  const result = await getPole(locale, slug);
+  if (!result) return null;
 
-  return <PoleView catalog={getCatalog(locale)} pole={getPole(locale, slug)} />;
+  return <PoleView catalog={result.site.catalog} pole={result.pole} photoUrl={result.site.photoUrl} />;
 }

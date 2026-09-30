@@ -38,3 +38,11 @@ App Router, Tailwind v4, next-intl avec `localePrefix: as-needed`. Le routage de
 `[UNDEFINED]` Raison sociale, téléphone réel, e-mail réel, mentions légales. Les coordonnées affichées sont celles du mockup, et elles sont fictives.
 
 `[UNDEFINED]` Noms de l'équipe hors Dr Lamia Chenik. Les autres lignes restent des fonctions.
+
+## 2026-09-29 · [P] · Backoffice de contenu
+
+Les textes et les photos affichés viennent de Postgres. `content/` et `messages/` remplissent une base vide, une seule fois. Ensuite, le backoffice `/admin` est la source. Un mot de passe, sans compte. Français et anglais s'enregistrent ensemble. Les photos sont des fichiers dans `MEDIA_DIR`, hors du dossier de déploiement. Le site, Postgres et ce dossier tournent sur le même VPS.
+
+## 2026-09-30 · [T] · Coolify Dockerfile sur syskern
+
+Déploiement via Dockerfile Next.js `standalone` sur Coolify, projet Perso Yassine, VPS syskern (`51.195.90.157`). Domaine temporaire `https://solea.boldys.ai`. Postgres géré par Coolify. Volume persistant sur `/app/data/media` pour `MEDIA_DIR`. Détail opérationnel : `docs/agent/deploy.md`.

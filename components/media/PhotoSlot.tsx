@@ -1,9 +1,7 @@
 import Image from "next/image";
-import {mediaFiles} from "@/content/media";
-import type {MediaId} from "@/content/types";
 
 type PhotoSlotProps = {
-  id: MediaId;
+  src: string | null;
   caption: string;
   ratio?: string;
   className?: string;
@@ -16,7 +14,7 @@ type PhotoSlotProps = {
 };
 
 export function PhotoSlot({
-  id,
+  src,
   caption,
   ratio = "aspect-[4/5]",
   className = "",
@@ -27,7 +25,6 @@ export function PhotoSlot({
   decorative = false,
   flush = false,
 }: PhotoSlotProps) {
-  const src = mediaFiles[id];
   const empty =
     surface === "horizon"
       ? "bg-[radial-gradient(ellipse_at_50%_78%,rgba(253,250,243,0.55),transparent_28%),radial-gradient(ellipse_at_72%_62%,rgba(201,103,54,0.35),transparent_24%),linear-gradient(180deg,#2c3b31_0%,#4e6754_46%,#d7c4a4_74%,#8d6b52_100%)]"
@@ -41,6 +38,7 @@ export function PhotoSlot({
             src={src}
             alt=""
             fill
+            unoptimized
             priority={priority}
             sizes={sizes}
             className="media-zoom object-cover"

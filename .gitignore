@@ -1,8 +1,10 @@
+.env*
+!.env.example
 node_modules
 .next
 out
 tsconfig.tsbuildinfo
 .DS_Store
 *.log
-.env*
 .vercel
+data/
