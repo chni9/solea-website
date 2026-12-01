@@ -1,10 +1,11 @@
-import type {Catalog, MediaId, SourceCatalog} from "@/content/types";
+import {homeBlockIds, type Catalog, type MediaId, type SourceCatalog} from "@/content/types";
 
 export function toCatalog(source: SourceCatalog, photoIds: Map<MediaId, string | null>): Catalog {
   const id = (mediaId: MediaId) => photoIds.get(mediaId) ?? null;
 
   return {
     meta: source.meta,
+    blocks: homeBlockIds.map((id) => ({id, visible: true})),
     hero: {...source.hero, photoId: id("hero-coast")},
     stats: source.stats,
     method: source.method,
@@ -40,6 +41,7 @@ export function toCatalog(source: SourceCatalog, photoIds: Map<MediaId, string |
       capacity: pole.capacity,
       photoCaption: pole.photoCaption,
       photoId: id(pole.mediaId),
+      formerSlugs: [],
     })),
     days: source.days,
   };

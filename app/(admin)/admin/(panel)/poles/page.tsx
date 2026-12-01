@@ -14,17 +14,17 @@ export default async function PolesPage({searchParams}: PageProps) {
 
   return (
     <main className="mx-auto w-full max-w-[860px] px-5 py-12">
-      <Link href="/admin" className="inline-flex min-h-11 items-center font-label text-[0.72rem] font-semibold uppercase tracking-[0.14em] text-sage">
+      <Link href="/admin" className="inline-flex min-h-11 items-center label text-brand">
         Retour
       </Link>
-      <h1 className="mt-6 font-display text-5xl text-sage">Les pôles</h1>
+      <h1 className="mt-6 font-display text-5xl text-brand">Les pôles</h1>
       {query.erreur ? (
         <p className="mt-6 rounded-md border border-clay bg-sand px-4 py-3 text-lg">
           L&apos;enregistrement n&apos;a pas abouti. Le site n&apos;a pas changé. Réessayez.
         </p>
       ) : null}
       <Link href="/admin/poles/textes" className={`${adminCard} mt-10`}>
-        <span className="font-display text-3xl text-sage">Textes communs des fiches</span>
+        <span className="font-display text-3xl text-brand">Textes communs des fiches</span>
         <span className="mt-2 text-lg text-muted">Les titres présents sur chaque fiche de pôle.</span>
       </Link>
       <ul className="mt-8 grid gap-4">
@@ -32,7 +32,7 @@ export default async function PolesPage({searchParams}: PageProps) {
           <li key={pole.slug} className="rounded-md border border-line bg-white p-5">
             <div className="flex flex-wrap items-center gap-3">
               <div className="mr-auto">
-                <h2 className="font-display text-3xl text-sage">{pole.title || "Sans titre"}</h2>
+                <h2 className="font-display text-3xl text-brand">{pole.title || "Sans titre"}</h2>
                 <p className="mt-1 text-lg text-muted">/poles/{pole.slug}</p>
               </div>
               <Link href={`/admin/poles/${pole.slug}`} className={adminButton}>

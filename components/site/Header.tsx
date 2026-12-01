@@ -5,21 +5,26 @@ import {useTranslations} from "next-intl";
 import {useEffect, useState} from "react";
 import {Logo} from "@/components/brand/Logo";
 import {buttonClass} from "@/components/ui/ButtonLink";
+import {homeAnchors, type HomeBlockId} from "@/content/types";
 import {Link, usePathname} from "@/i18n/navigation";
 import {routing, type Locale} from "@/i18n/routing";
 
-const links = [
-  {href: "/#science", key: "method"},
-  {href: "/#poles", key: "poles"},
-  {href: "/programme", key: "stay"},
-  {href: "/#tunisie", key: "tunisia"},
-  {href: "/#equipe", key: "team"},
-] as const;
+const allLinks: {key: "method" | "poles" | "stay" | "tunisia" | "team"; block: HomeBlockId | null}[] = [
+  {key: "method", block: "method"},
+  {key: "poles", block: "poles"},
+  {key: "stay", block: null},
+  {key: "tunisia", block: "tunisia"},
+  {key: "team", block: "trust"},
+];
 
-export function Header({locale}: {locale: Locale}) {
+export function Header({locale, blocks}: {locale: Locale; blocks: HomeBlockId[]}) {
   const t = useTranslations("nav");
   const a11y = useTranslations("a11y");
   const [open, setOpen] = useState(false);
+  const links = allLinks
+    .filter((link) => link.block === null || blocks.includes(link.block))
+    .map((link) => ({key: link.key, href: link.block ? `/#${homeAnchors[link.block]}` : "/programme"}));
+  const contact = blocks.includes("contact");
 
   useEffect(() => {
     if (!open) return;
@@ -36,28 +41,27 @@ export function Header({locale}: {locale: Locale}) {
   }, [open]);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-line bg-cream">
-      <div className="mx-auto flex h-[4.5rem] w-full max-w-[1240px] items-center justify-between gap-6 px-5 min-[900px]:px-8">
+    <header className="sticky top-0 z-40 bg-brand text-white">
+      <div className="mx-auto flex h-20 w-full max-w-[1240px] items-center justify-between gap-6 px-5 min-[900px]:px-8">
         <Link href="/" aria-label="Soléa Longevity" className="logo-link shrink-0">
-          <Logo />
+          <Logo tone="light" />
         </Link>
 
-        <nav
-          aria-label="Soléa"
-          className="hidden items-center gap-6 font-label text-[0.72rem] font-semibold uppercase tracking-[0.13em] text-sage min-[900px]:flex"
-        >
+        <nav aria-label="Soléa" className="hidden items-center gap-6 min-[1100px]:flex">
           {links.map((link) => (
-            <Link key={link.key} href={link.href} className="nav-link py-2 hover:text-clay-deep">
+            <Link key={link.key} href={link.href} className="label inline-flex min-h-11 items-center underline-offset-[6px] hover:underline">
               {t(link.key)}
             </Link>
           ))}
-          <Link href="/#contact" className={buttonClass.solid}>
-            {t("contact")}
-          </Link>
+          {contact ? (
+            <Link href="/#contact" className={buttonClass.light}>
+              {t("contact")}
+            </Link>
+          ) : null}
           <LocaleSwitch locale={locale} label={a11y("language")} />
         </nav>
 
-        <div className="flex items-center gap-3 min-[900px]:hidden">
+        <div className="flex items-center gap-3 min-[1100px]:hidden">
           <LocaleSwitch
             locale={locale}
             label={a11y("language")}
@@ -65,7 +69,7 @@ export function Header({locale}: {locale: Locale}) {
           />
           <button
             type="button"
-            className="inline-flex size-11 items-center justify-center rounded-md text-sage"
+            className="inline-flex size-12 items-center justify-center rounded-md text-white"
             aria-expanded={open}
             aria-controls="site-menu"
             onClick={() => setOpen((value) => !value)}
@@ -79,7 +83,7 @@ export function Header({locale}: {locale: Locale}) {
       {open ? (
         <div
           id="site-menu"
-          className="menu-panel fixed inset-0 z-50 flex flex-col bg-cream px-6 pt-6 min-[900px]:hidden"
+          className="menu-panel fixed inset-0 z-50 flex flex-col overflow-y-auto bg-ivory px-6 pt-5 pb-10 min-[1100px]:hidden"
         >
           <div className="flex items-center justify-between">
             <Link href="/" aria-label="Soléa Longevity" onClick={() => setOpen(false)}>
@@ -87,7 +91,7 @@ export function Header({locale}: {locale: Locale}) {
             </Link>
             <button
               type="button"
-              className="inline-flex size-11 items-center justify-center rounded-md text-sage"
+              className="inline-flex size-12 items-center justify-center rounded-md text-brand"
               onClick={() => setOpen(false)}
             >
               <X size={22} weight="light" />
@@ -99,19 +103,21 @@ export function Header({locale}: {locale: Locale}) {
               <Link
                 key={link.key}
                 href={link.href}
-                className="menu-link border-b border-line py-4 font-display text-4xl text-sage"
+                className="menu-link title-2 border-b border-line py-4 text-brand"
                 onClick={() => setOpen(false)}
               >
                 {t(link.key)}
               </Link>
             ))}
-            <Link
-              href="/#contact"
-              className={`${buttonClass.solid} menu-link mt-8 self-start`}
-              onClick={() => setOpen(false)}
-            >
-              {t("contact")}
-            </Link>
+            {contact ? (
+              <Link
+                href="/#contact"
+                className={`${buttonClass.solid} menu-link mt-8 self-start`}
+                onClick={() => setOpen(false)}
+              >
+                {t("contact")}
+              </Link>
+            ) : null}
           </nav>
         </div>
       ) : null}
@@ -131,7 +137,7 @@ function LocaleSwitch({
   const pathname = usePathname();
 
   return (
-    <div className="flex items-center gap-2 font-label text-[0.72rem] font-semibold tracking-[0.14em] text-muted">
+    <div className="label flex items-center gap-1 text-brand-mist">
       <span className="sr-only">{label}</span>
       {routing.locales.map((item, index) => (
         <span key={item} className="flex items-center gap-2">
@@ -141,7 +147,7 @@ function LocaleSwitch({
             locale={item}
             hrefLang={item}
             aria-current={item === locale ? "page" : undefined}
-            className={item === locale ? "text-sage" : "hover:text-sage"}
+            className={`inline-flex min-h-11 items-center px-1 ${item === locale ? "text-white underline underline-offset-4" : "hover:text-white"}`}
             onClick={onNavigate}
           >
             {item.toUpperCase()}

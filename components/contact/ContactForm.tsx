@@ -3,6 +3,7 @@
 import {useState, type FormEvent, type ReactNode} from "react";
 import {useTranslations} from "next-intl";
 import {buttonClass} from "@/components/ui/ButtonLink";
+import {submitContact} from "@/lib/contact/actions";
 
 type Errors = {
   name?: string;
@@ -11,14 +12,16 @@ type Errors = {
 };
 
 const fieldClass =
-  "min-h-12 w-full rounded-md border border-line bg-cream px-4 font-sans text-base font-normal normal-case tracking-normal text-ink transition-[border-color] duration-300 placeholder:text-muted focus:border-brand";
+  "min-h-13 w-full rounded-md border border-field bg-white px-4 font-sans text-[1.125rem] font-normal text-ink transition-[border-color] duration-300 placeholder:text-muted focus:border-brand aria-invalid:border-clay";
 
 export function ContactForm() {
   const t = useTranslations("form");
   const [sent, setSent] = useState(false);
+  const [pending, setPending] = useState(false);
+  const [formError, setFormError] = useState("");
   const [errors, setErrors] = useState<Errors>({});
 
-  function onSubmit(event: FormEvent<HTMLFormElement>) {
+  async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const data = new FormData(event.currentTarget);
     const name = String(data.get("name") ?? "").trim();
@@ -32,16 +35,27 @@ export function ContactForm() {
     if (phone.replace(/\D/g, "").length < 8) next.phone = t("phoneInvalid");
 
     setErrors(next);
-    setSent(Object.keys(next).length === 0);
+    setFormError("");
+    setSent(false);
+    if (Object.keys(next).length > 0) return;
+
+    setPending(true);
+    const result = await submitContact(data);
+    setPending(false);
+    if (!result.ok) {
+      setFormError(t("saveFailed"));
+      return;
+    }
+    setSent(true);
   }
 
   return (
     <form
       onSubmit={onSubmit}
       noValidate
-      className="rounded-md bg-white px-6 py-8 shadow-[0_18px_50px_-36px_rgba(66,89,74,0.45)] min-[900px]:px-8"
+      className="border-t border-clay pt-8"
     >
-      <div className="grid gap-4 min-[700px]:grid-cols-2">
+      <div className="grid gap-5 min-[700px]:grid-cols-2">
         <Field label={t("name")} error={errors.name} htmlFor="contact-name">
           <input
             id="contact-name"
@@ -82,7 +96,7 @@ export function ContactForm() {
           </select>
         </Field>
       </div>
-      <div className="mt-4">
+      <div className="mt-5">
         <Field label={t("message")} htmlFor="contact-message">
           <textarea
             id="contact-message"
@@ -93,12 +107,18 @@ export function ContactForm() {
           />
         </Field>
       </div>
-      <button type="submit" className={`${buttonClass.solid} mt-6 w-full`}>
+      <input name="website" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" />
+      <button type="submit" className={`${buttonClass.solid} mt-6 w-full`} disabled={pending}>
         {t("submit")}
       </button>
-      <p className="mt-4 text-sm leading-relaxed text-muted">{t("privacy")}</p>
+      <p className="mt-4 text-base text-muted">{t("privacy")}</p>
+      {formError ? (
+        <p className="mt-4 border-l-2 border-clay pl-4 font-semibold" role="alert">
+          {formError}
+        </p>
+      ) : null}
       {sent ? (
-        <p className="note-in mt-4 rounded-md bg-sage-mist px-4 py-3 text-base text-sage-deep" role="status">
+        <p className="note-in mt-4 border-l-2 border-brand pl-4 font-semibold text-brand" role="status">
           {t("success")}
         </p>
       ) : null}
@@ -118,10 +138,10 @@ function Field({
   children: ReactNode;
 }) {
   return (
-    <label htmlFor={htmlFor} className="flex flex-col gap-2 font-label text-[0.68rem] font-semibold uppercase tracking-[0.14em] text-sage">
+    <label htmlFor={htmlFor} className="flex flex-col gap-2 text-[1.0625rem] font-semibold text-ink">
       {label}
       {children}
-      {error ? <span className="font-sans text-sm font-normal normal-case tracking-normal text-clay-deep">{error}</span> : null}
+      {error ? <span className="border-l-2 border-clay pl-3 text-base font-normal">{error}</span> : null}
     </label>
   );
 }

@@ -1,14 +1,14 @@
 import {cache} from "react";
 import {connection} from "next/server";
 import {notFound} from "next/navigation";
-import type {Catalog, Chrome} from "@/content/types";
+import type {Catalog, Chrome, Photo} from "@/content/types";
 import {isLocale} from "@/content/locale";
 import {readDocuments} from "@/lib/content/store";
 
 export type PublicSite = {
   catalog: Catalog;
   messages: Chrome;
-  photoUrl: (id: string | null) => string | null;
+  photo: (id: string | null) => Photo | null;
   updatedAt: string;
 };
 
@@ -18,17 +18,21 @@ export const readSite = cache(async (locale: string): Promise<PublicSite | null>
   try {
     const data = await readDocuments();
     if (!data) return null;
-    const versions = new Map(data.photos.map((photo) => [photo.id, photo.updated_at.getTime().toString()]));
+    const photos = new Map(
+      data.photos.map((row): [string, Photo] => [
+        row.id,
+        {
+          src: `/media/${row.id}?v=${row.updated_at.getTime()}`,
+          alt: locale === "en" ? row.alt_en : row.alt_fr,
+          position: `${row.focus_x}% ${row.focus_y}%`,
+        },
+      ]),
+    );
     return {
       catalog: locale === "en" ? data.en : data.fr,
       messages: locale === "en" ? data.chromeEn : data.chromeFr,
       updatedAt: data.updatedAt,
-      photoUrl(id) {
-        if (!id) return null;
-        const version = versions.get(id);
-        if (!version) return null;
-        return `/media/${id}?v=${version}`;
-      },
+      photo: (id) => (id ? (photos.get(id) ?? null) : null),
     };
   } catch (error) {
     console.error(error);

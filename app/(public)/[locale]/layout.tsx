@@ -39,6 +39,7 @@ export default async function LocaleLayout({children, params}: LayoutProps) {
   setRequestLocale(locale);
   const site = await readSite(locale);
   if (!site) return <Unavailable />;
+  const blocks = site.catalog.blocks.filter((block) => block.visible).map((block) => block.id);
 
   return (
     <NextIntlClientProvider locale={locale} messages={site.messages}>
@@ -48,9 +49,9 @@ export default async function LocaleLayout({children, params}: LayoutProps) {
       >
         {site.messages.a11y.skip}
       </a>
-      <Header locale={locale as Locale} />
+      <Header locale={locale as Locale} blocks={blocks} />
       {children}
-      <Footer locale={locale as Locale} />
+      <Footer locale={locale as Locale} blocks={blocks} />
     </NextIntlClientProvider>
   );
 }

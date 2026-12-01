@@ -30,6 +30,30 @@ export const mediaIds = [
 
 export type MediaId = (typeof mediaIds)[number];
 
+export const homeBlockIds = ["method", "poles", "stay", "tunisia", "trust", "contact"] as const;
+
+export type HomeBlockId = (typeof homeBlockIds)[number];
+
+export const homeAnchors: Record<HomeBlockId, string> = {
+  method: "science",
+  poles: "poles",
+  stay: "sejour",
+  tunisia: "tunisie",
+  trust: "equipe",
+  contact: "contact",
+};
+
+export type HomeBlock = {
+  id: HomeBlockId;
+  visible: boolean;
+};
+
+export type Photo = {
+  src: string;
+  alt: string;
+  position: string;
+};
+
 export type Session = {
   title: string;
   body: string;
@@ -75,6 +99,7 @@ export type Pole = {
   capacity: string;
   photoCaption: string;
   photoId: string | null;
+  formerSlugs: string[];
 };
 
 export type SourceTeamMember = {
@@ -189,6 +214,7 @@ export type SourceCatalog = {
 
 export type Catalog = {
   meta: Meta;
+  blocks: HomeBlock[];
   hero: {
     facts: string[];
     title: string;
@@ -294,6 +320,7 @@ export type Chrome = {
     submit: string;
     privacy: string;
     success: string;
+    saveFailed: string;
     required: string;
     emailInvalid: string;
     phoneInvalid: string;

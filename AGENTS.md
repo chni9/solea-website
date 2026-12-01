@@ -12,7 +12,7 @@ Soléa Longevity is a bilingual marketing site for a 12-day preventive stay in T
 ## 2. Source hierarchy
 
 1. **Code + lock files** (`package.json`, `package-lock.json`).
-2. **`mockup/Solea Longevity Boost.dc.html`** for facts, section order, and the colour story. **`docs/agent/decisions.md`** for choices made after the mockup.
+2. **`mockup/Solea Longevity Boost.dc.html`** for facts. **`docs/agent/decisions.md`** for choices made after the mockup, including the 2026-12-01 design note (palette, type, home order), which replaces the mockup's colour story and section order.
 3. **Explicit developer instructions in the current session.**
 4. **Current framework docs via Context7**, for Next.js and next-intl only.
 
@@ -36,7 +36,7 @@ Exact versions live in `package.json`. Never add a dependency without updating i
 - `app/(admin)/admin` — content backoffice
 - `components/home`, `components/pages` — page views
 - `components/site` — header, footer
-- `components/contact/ContactForm.tsx` — visual form, no request
+- `components/contact/ContactForm.tsx` — saves the request for `/admin/messages`. No email.
 - `components/media/PhotoSlot.tsx` — photo frames
 - `content/` — FR and EN catalogs, media map. They seed an empty database. Live copy is Postgres.
 - `messages/` — nav, footer, form strings
@@ -48,11 +48,11 @@ Exact versions live in `package.json`. Never add a dependency without updating i
 
 ## 5. Golden rules
 
-1. Keep the mockup palette: cream `#FDFAF3`, sand `#F6EFE1`, sage `#3F5745` / `#42594A`, brand blue `#2166A5`, action blue `#2E6DA0`, sky `#7EB6DE`, clay `#C96736`.
-2. Home section order stays: hero, figures, method, five areas, stay, technology, Tunisia, trust, team, contact.
-3. Body text is 18px. Click targets are at least 44px. Action buttons use `#2E6DA0`, hover `#2166A5`.
-4. Slugs stay French and shared across locales: `reveil-cognitif`, `equilibre-mobilite`, `assiette-longevite`, `serenite-sommeil`, `culture-recit-de-vie`.
-5. No network call from the contact form until `docs/backlog.md` says the mail path exists.
+1. Three colours and two backgrounds: blue `#1F4E79` (titles, buttons, links, header), text `#2A2A28`, secondary `#5C5850`, terracotta `#B5552B` (rules, icons, large figures, never small text), ivory `#FBF8F2`, sand `#F3EBDD`. One dark section at most. Every text pair reaches 4.5:1.
+2. Home: hero first, then seven blocks whose order and visibility live in `catalog.blocks` (default: method with figures, poles, stay, Tunisia, trust with technology and team, contact). Backgrounds alternate ivory and sand. Trust is the dark blue section.
+3. Two fonts: Playfair Display (titles, weight 400) and Source Sans 3. Body 19px desktop, 18px mobile. No text under 14px. Click targets at least 44px, buttons 52px, blue `#1F4E79`, hover `#173B5C`.
+4. Slugs are French, shared across locales, and edited in `/admin`. A renamed pole keeps its old slug in `formerSlugs`, which redirects. Pre-`formerSlugs` renames redirect in `next.config.ts`.
+5. The contact form saves the request in Postgres for the backoffice. It does not send email.
 6. Missing photos render `PhotoSlot` frames. Do not generate portraits.
 7. Phone `+216 00 000 000` and `contact@solea-longevity.com` are placeholders from the mockup.
 8. Motion is a short hero rise only, and it is off under `prefers-reduced-motion`.

@@ -26,5 +26,5 @@ export default async function PolePage({params}: PageProps) {
   const result = await getPole(locale, slug);
   if (!result) return null;
 
-  return <PoleView catalog={result.site.catalog} pole={result.pole} photoUrl={result.site.photoUrl} />;
+  return <PoleView catalog={result.site.catalog} pole={result.pole} photo={result.site.photo} />;
 }

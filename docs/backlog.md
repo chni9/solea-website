@@ -4,9 +4,9 @@ Work that is real, and not part of the first public pages. Do not invent the mis
 
 ## Contact delivery
 
-- Send the form to an inbox (Resend or equivalent) once an address and an API key exist.
+- The form already saves each request in Postgres. Read it in `/admin/messages`.
+- Send a copy to an inbox (Resend or equivalent) once an address and an API key exist.
 - Add a consent checkbox and name the controller in the privacy line.
-- Replace the on-page success copy, which currently says that nothing is sent.
 
 ## Legal and identity
 
@@ -16,6 +16,7 @@ Work that is real, and not part of the first public pages. Do not invent the mis
 
 ## Photography
 
+- Official photos of the Alhambra hotel, requested from the hotel, for the hero. Until then the hero shows the current album photo.
 - Shoot or collect the coastline, medina, table, pines, sessions, and consented portraits.
 - Set each path in `content/media.ts`. See `docs/agent/content.md`.
 

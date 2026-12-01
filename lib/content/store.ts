@@ -10,6 +10,17 @@ export type PhotoRow = {
   id: string;
   storage_path: string;
   updated_at: Date;
+  alt_fr: string;
+  alt_en: string;
+  focus_x: number;
+  focus_y: number;
+};
+
+export type PhotoDetails = {
+  altFr: string;
+  altEn: string;
+  focusX: number;
+  focusY: number;
 };
 
 const saveFailed = "L'enregistrement n'a pas abouti. Le site n'a pas changé. Réessayez.";
@@ -21,7 +32,7 @@ export async function readDocuments() {
     "SELECT key, locale, body, updated_at FROM documents",
   );
   const photos = await pool.query<PhotoRow>(
-    "SELECT id, storage_path, updated_at FROM photos ORDER BY created_at",
+    "SELECT id, storage_path, updated_at, alt_fr, alt_en, focus_x, focus_y FROM photos ORDER BY created_at",
   );
 
   const catalogs = {fr: null as Catalog | null, en: null as Catalog | null};
@@ -95,9 +106,7 @@ export async function insertPhoto(image: IncomingImage) {
 
 export async function replacePhoto(id: string, image: IncomingImage) {
   await ensureReady();
-  const current = await getPool().query<PhotoRow>("SELECT id, storage_path, updated_at FROM photos WHERE id = $1", [
-    id,
-  ]);
+  const current = await getPool().query<{storage_path: string}>("SELECT storage_path FROM photos WHERE id = $1", [id]);
   const row = current.rows[0];
   if (!row) return {ok: false as const, error: "Cette photo n'est plus dans l'album."};
   const filename = await writeImage(`${id}-${Date.now()}`, image.ext, image.bytes);
@@ -110,6 +119,21 @@ export async function replacePhoto(id: string, image: IncomingImage) {
     return {ok: true as const};
   } catch (error) {
     await removeImage(filename);
+    console.error(error);
+    return {ok: false as const, error: saveFailed};
+  }
+}
+
+export async function updatePhotoDetails(id: string, details: PhotoDetails) {
+  try {
+    await ensureReady();
+    const result = await getPool().query(
+      "UPDATE photos SET alt_fr = $2, alt_en = $3, focus_x = $4, focus_y = $5 WHERE id = $1",
+      [id, details.altFr, details.altEn, details.focusX, details.focusY],
+    );
+    if (result.rowCount === 0) return {ok: false as const, error: "Cette photo n'est plus dans l'album."};
+    return {ok: true as const};
+  } catch (error) {
     console.error(error);
     return {ok: false as const, error: saveFailed};
   }

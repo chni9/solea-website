@@ -63,8 +63,12 @@ function localeView(path: string) {
 
 const homeViews: Record<string, string> = {
   method: "/#science",
+  stats: "/#science",
   poles: "/#poles",
+  stay: "/#sejour",
   tunisia: "/#tunisie",
+  trust: "/#equipe",
+  technology: "/#equipe",
   team: "/#equipe",
   contact: "/#contact",
 };

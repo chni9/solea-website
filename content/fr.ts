@@ -14,7 +14,7 @@ export const fr: SourceCatalog = {
     facts: ["Tunisie", "12 jours", "Dès 65 ans"],
     title: "Douze jours en Tunisie pour un réveil cognitif et physique",
     lede: "Bilan gériatrique à l'arrivée, cinq pôles de soin chaque jour, résultats chiffrés au départ.",
-    primary: "Contact",
+    primary: "Recevoir le programme",
     secondary: "Le programme",
     photoCaption: "Les Orangers, Hammamet",
   },

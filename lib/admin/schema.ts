@@ -1,3 +1,5 @@
+import type {HomeBlockId} from "@/content/types";
+
 export type FieldSchema =
   | {
       kind: "text";
@@ -27,12 +29,9 @@ const text = (
 ): FieldSchema => ({kind: "text", key, label, ...options});
 
 export const heroSchema: FieldSchema[] = [
-  {kind: "strings", key: "facts", label: "Faits au-dessus du titre", item: "Fait"},
   text("title", "Titre", {required: true}),
-  text("lede", "Texte d'introduction", {long: true}),
-  text("primary", "Bouton principal"),
-  text("secondary", "Bouton secondaire"),
-  text("photoCaption", "Légende de la photo"),
+  text("lede", "Texte sous le titre", {long: true}),
+  text("primary", "Bouton vers le formulaire", {help: "Par exemple « Recevoir le programme »."}),
   {kind: "photo", key: "photoId", label: "Photo"},
 ];
 
@@ -89,8 +88,6 @@ export const staySchema: FieldSchema[] = [
 export const technologySchema: FieldSchema[] = [
   text("title", "Titre", {required: true}),
   text("lede", "Texte d'introduction", {long: true}),
-  text("photoCaption", "Légende de la photo"),
-  {kind: "photo", key: "photoId", label: "Photo"},
   {
     kind: "list",
     key: "tools",
@@ -115,7 +112,7 @@ export const tunisiaSchema: FieldSchema[] = [
   {
     kind: "list",
     key: "photos",
-    label: "Photos",
+    label: "Photos (les deux premières sont affichées)",
     item: "Photo",
     blank: {caption: "", photoId: null},
     fields: [text("caption", "Légende"), {kind: "photo", key: "photoId", label: "Photo"}],
@@ -126,8 +123,7 @@ export const trustSchema: FieldSchema[] = [
   text("title", "Titre", {required: true}),
   text("lede", "Texte d'introduction", {long: true}),
   text("portrait", "Phrase de signature", {long: true}),
-  text("photoCaption", "Légende de la photo"),
-  {kind: "photo", key: "photoId", label: "Photo"},
+  {kind: "photo", key: "photoId", label: "Portrait à côté de la phrase"},
   {
     kind: "list",
     key: "points",
@@ -287,6 +283,7 @@ export const chromeSchema: FieldSchema[] = [
       text("submit", "Bouton d'envoi"),
       text("privacy", "Phrase sous le bouton", {long: true}),
       text("success", "Message après l'envoi", {long: true}),
+      text("saveFailed", "Message si l'enregistrement échoue", {long: true}),
       text("required", "Champ manquant"),
       text("emailInvalid", "E-mail invalide"),
       text("phoneInvalid", "Téléphone invalide"),
@@ -295,20 +292,15 @@ export const chromeSchema: FieldSchema[] = [
 ];
 
 export const homeSections = [
-  {id: "hero", title: "Haut de page", hint: "Le grand bandeau en haut de l'accueil.", schema: heroSchema},
-  {id: "stats", title: "Les chiffres", hint: "La bande de chiffres sous le bandeau.", schema: statsSchema},
-  {id: "method", title: "La méthode", hint: "Le cadre médical et les capacités suivies.", schema: methodSchema},
-  {
-    id: "poles",
-    title: "Introduction des cinq pôles",
-    hint: "Le titre du bloc, pas les fiches de chaque pôle.",
-    schema: polesIntroSchema,
-  },
-  {id: "stay", title: "Le séjour", hint: "Le rythme des douze jours sur l'accueil.", schema: staySchema},
-  {id: "technology", title: "La technologie", hint: "Les outils et leur photo.", schema: technologySchema},
-  {id: "tunisia", title: "La Tunisie", hint: "Le pays, les points et les photos.", schema: tunisiaSchema},
-  {id: "trust", title: "La confiance", hint: "Le cadre médical et le portrait.", schema: trustSchema},
-  {id: "team", title: "L'équipe", hint: "Les personnes qui accompagnent le séjour.", schema: teamSchema},
+  {id: "hero", title: "Haut de page", hint: "La photo, le titre et le bouton.", schema: heroSchema},
+  {id: "method", title: "La méthode", hint: "Le texte et les six capacités suivies.", schema: methodSchema},
+  {id: "stats", title: "Les chiffres", hint: "Les chiffres clés, affichés dans La méthode.", schema: statsSchema},
+  {id: "poles", title: "Introduction des pôles", hint: "Le titre du bloc, pas les fiches de chaque pôle.", schema: polesIntroSchema},
+  {id: "stay", title: "Le séjour", hint: "Les étapes sur la ligne de temps.", schema: staySchema},
+  {id: "tunisia", title: "La Tunisie", hint: "Le pays, les quatre points et deux photos.", schema: tunisiaSchema},
+  {id: "trust", title: "La confiance", hint: "Les protocoles ICOPE et le portrait.", schema: trustSchema},
+  {id: "technology", title: "Les mesures", hint: "Des progrès mesurés, dans le bloc confiance.", schema: technologySchema},
+  {id: "team", title: "L'équipe", hint: "Les personnes, dans le bloc confiance.", schema: teamSchema},
   {id: "contact", title: "Le contact", hint: "Le texte à côté du formulaire.", schema: contactSchema},
   {
     id: "meta",
@@ -317,6 +309,15 @@ export const homeSections = [
     schema: homeMetaSchema,
   },
 ] as const;
+
+export const homeBlockSections: Record<HomeBlockId, {title: string; sections: HomeSectionId[]}> = {
+  method: {title: "La méthode", sections: ["method", "stats"]},
+  poles: {title: "Les pôles", sections: ["poles"]},
+  stay: {title: "Le séjour", sections: ["stay"]},
+  tunisia: {title: "La Tunisie", sections: ["tunisia"]},
+  trust: {title: "Confiance et équipe", sections: ["trust", "technology", "team"]},
+  contact: {title: "Le contact", sections: ["contact"]},
+};
 
 export type HomeSectionId = (typeof homeSections)[number]["id"];
 

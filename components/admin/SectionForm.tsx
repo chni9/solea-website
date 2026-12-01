@@ -45,14 +45,14 @@ export function SectionForm({
     <form action={action} className="mx-auto w-full max-w-[1100px] px-5 pt-10 pb-28">
       <input type="hidden" name="target" value={target} />
       {extra ? <input type="hidden" name="extra" value={extra} /> : null}
-      <Link href={back.href} className="inline-flex min-h-11 items-center font-label text-[0.72rem] font-semibold uppercase tracking-[0.14em] text-sage">
+      <Link href={back.href} className="inline-flex min-h-11 items-center label text-brand">
         {back.label ?? "Retour"}
       </Link>
-      <p className="mt-6 font-label text-[0.72rem] font-semibold uppercase tracking-[0.16em] text-muted">Contenu</p>
-      <h1 className="mt-3 font-display text-5xl text-sage">{title}</h1>
+      <p className="mt-6 label text-muted">Contenu</p>
+      <h1 className="mt-3 font-display text-5xl text-brand">{title}</h1>
       <p className="mt-4 max-w-2xl text-lg">{hint}</p>
       {banner || state.savedAt ? (
-        <p className="mt-6 rounded-md border border-sage-soft bg-sage-mist px-4 py-3 text-lg">C&apos;est en ligne.</p>
+        <p className="mt-6 rounded-md border border-line bg-sand px-4 py-3 text-lg">C&apos;est en ligne.</p>
       ) : null}
       {state.error ? (
         <p className="mt-6 rounded-md border border-clay bg-sand px-4 py-3 text-lg">{state.error}</p>
@@ -68,7 +68,7 @@ export function SectionForm({
         </div>
       ) : null}
       <Editor key={stamp} schema={schema} initialFr={fr as Record<string, unknown>} initialEn={en as Record<string, unknown>} photos={photos} />
-      <div className="fixed inset-x-0 bottom-0 border-t border-line bg-cream/95 px-5 py-4">
+      <div className="fixed inset-x-0 bottom-0 border-t border-line bg-ivory/95 px-5 py-4">
         <div className="mx-auto flex w-full max-w-[1100px] flex-wrap items-center gap-3">
           <button className={adminButton} type="submit" disabled={pending}>
             {pending ? "Enregistrement..." : "Enregistrer"}
@@ -138,7 +138,7 @@ function Fields({
         if (field.kind === "object") {
           return (
             <section key={nextPath} className="grid gap-6">
-              <h2 className="font-display text-3xl text-sage">{field.title}</h2>
+              <h2 className="font-display text-3xl text-brand">{field.title}</h2>
               <Fields
                 schema={field.fields}
                 fr={left[field.key]}
@@ -169,7 +169,7 @@ function Fields({
         if (field.kind === "slug") {
           return (
             <label key={nextPath} className="grid gap-2">
-              <span className="font-display text-3xl text-sage">{field.label}</span>
+              <span className="font-display text-3xl text-brand">{field.label}</span>
               <span className="text-lg text-muted">{field.help}</span>
               <span className="mt-2 flex min-h-11 items-center rounded-md border border-line bg-white px-4 text-lg">
                 <span className="text-muted">/poles/</span>
@@ -199,11 +199,11 @@ function Fields({
           const english = stringArray(right[field.key]);
           return (
             <section key={nextPath} className="grid gap-4">
-              <h2 className="font-display text-3xl text-sage">{field.label}</h2>
+              <h2 className="font-display text-3xl text-brand">{field.label}</h2>
               {french.map((item, index) => (
                 <article key={`${nextPath}.${index}`} className="rounded-md border border-line bg-sand p-4">
                   <div className="mb-3 flex flex-wrap gap-2">
-                    <span className="mr-auto font-label text-[0.72rem] font-semibold uppercase tracking-[0.14em] text-muted">
+                    <span className="mr-auto label text-muted">
                       {field.item} {index + 1}
                     </span>
                     <OrderButtons
@@ -241,11 +241,11 @@ function Fields({
         const english = objectArray(right[field.key]);
         return (
           <section key={nextPath} className="grid gap-4">
-            <h2 className="font-display text-3xl text-sage">{field.label}</h2>
+            <h2 className="font-display text-3xl text-brand">{field.label}</h2>
             {french.map((item, index) => (
               <article key={`${nextPath}.${index}`} className="grid gap-6 rounded-md border border-line bg-white p-5">
                 <div className="flex flex-wrap items-center gap-2">
-                  <h3 className="mr-auto font-display text-2xl text-sage">
+                  <h3 className="mr-auto font-display text-2xl text-brand">
                     {itemTitle(item, field) || `${field.item} ${index + 1}`}
                   </h3>
                   <OrderButtons
@@ -307,9 +307,9 @@ function TextPair({
   const Input = long ? "textarea" : "input";
   return (
     <fieldset className="grid gap-3">
-      <legend className={compact ? "font-label text-[0.72rem] font-semibold uppercase tracking-[0.14em] text-muted" : "font-display text-3xl text-sage"}>
+      <legend className={compact ? "label text-muted" : "font-display text-3xl text-brand"}>
         {label}
-        {required ? <span className="ml-3 font-label text-sm font-semibold uppercase tracking-[0.12em] text-muted">Nécessaire</span> : null}
+        {required ? <span className="ml-3 font-sans text-sm font-semibold uppercase tracking-[0.12em] text-muted">Nécessaire</span> : null}
       </legend>
       {help ? <p className="text-lg text-muted">{help}</p> : null}
       <div className="grid gap-4 min-[900px]:grid-cols-2">
@@ -333,13 +333,13 @@ function LocaleField({
 }) {
   return (
     <label className="block">
-      <span className="font-label text-[0.72rem] font-semibold uppercase tracking-[0.14em] text-muted">{label}</span>
+      <span className="label text-muted">{label}</span>
       <Input
         className={`${fieldClass} ${value.trim() ? "" : "border-clay"} ${Input === "textarea" ? "min-h-32" : "min-h-11"}`}
         value={value}
         onChange={(event) => onChange(event.target.value)}
       />
-      {value.trim() ? null : <span className="mt-2 block text-base text-clay-deep">Ce texte est vide.</span>}
+      {value.trim() ? null : <span className="mt-2 block text-base text-clay">Ce texte est vide.</span>}
     </label>
   );
 }
@@ -360,18 +360,18 @@ function PhotoField({
   const current = photos.find((photo) => photo.id === photoId);
   return (
     <fieldset className="grid gap-3">
-      <legend className="font-display text-3xl text-sage">{label}</legend>
+      <legend className="font-display text-3xl text-brand">{label}</legend>
       <div className="grid items-start gap-4 min-[900px]:grid-cols-[16rem_1fr]">
         {current ? (
           // The album route serves the file. next/image cannot read that folder.
           // eslint-disable-next-line @next/next/no-img-element
           <img src={current.src} alt="" className="aspect-[4/3] w-full rounded-md object-cover" />
         ) : (
-          <div className="aspect-[4/3] rounded-md bg-[linear-gradient(165deg,#7e9a80_0%,#42594a_78%)]" />
+          <div className="aspect-[4/3] rounded-md bg-[linear-gradient(165deg,#f3ebdd_0%,#e4d9c7_100%)]" />
         )}
         <div className="grid gap-3">
           <label className="block">
-            <span className="font-label text-[0.72rem] font-semibold uppercase tracking-[0.14em] text-muted">
+            <span className="label text-muted">
               Choisir dans l&apos;album
             </span>
             <select
@@ -388,7 +388,7 @@ function PhotoField({
             </select>
           </label>
           <label className="block">
-            <span className="font-label text-[0.72rem] font-semibold uppercase tracking-[0.14em] text-muted">
+            <span className="label text-muted">
               Envoyer une nouvelle photo
             </span>
             <input className={`${fieldClass} bg-white`} type="file" name={`upload:${path}`} accept="image/jpeg,image/png,image/webp" />

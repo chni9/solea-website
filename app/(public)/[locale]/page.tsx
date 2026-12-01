@@ -26,5 +26,5 @@ export default async function HomePage({params}: PageProps) {
   const site = await getCatalog(locale);
   if (!site) return null;
 
-  return <HomeView catalog={site.catalog} photoUrl={site.photoUrl} />;
+  return <HomeView catalog={site.catalog} photo={site.photo} />;
 }

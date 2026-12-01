@@ -14,10 +14,10 @@ export default async function DaysPage({searchParams}: PageProps) {
 
   return (
     <main className="mx-auto w-full max-w-[860px] px-5 py-12">
-      <Link href="/admin/programme" className="inline-flex min-h-11 items-center font-label text-[0.72rem] font-semibold uppercase tracking-[0.14em] text-sage">
+      <Link href="/admin/programme" className="inline-flex min-h-11 items-center label text-brand">
         Retour
       </Link>
-      <h1 className="mt-6 font-display text-5xl text-sage">Les journées</h1>
+      <h1 className="mt-6 font-display text-5xl text-brand">Les journées</h1>
       {query.erreur ? (
         <p className="mt-6 rounded-md border border-clay bg-sand px-4 py-3 text-lg">
           L&apos;enregistrement n&apos;a pas abouti. Le site n&apos;a pas changé. Réessayez.
@@ -28,10 +28,10 @@ export default async function DaysPage({searchParams}: PageProps) {
           <li key={index} className="rounded-md border border-line bg-white p-5">
             <div className="flex flex-wrap items-center gap-3">
               <div className="mr-auto">
-                <p className="font-label text-[0.72rem] font-semibold uppercase tracking-[0.14em] text-muted">
+                <p className="label text-muted">
                   {day.label || `Jour ${index + 1}`}
                 </p>
-                <h2 className="font-display text-3xl text-sage">{day.title || "Sans titre"}</h2>
+                <h2 className="font-display text-3xl text-brand">{day.title || "Sans titre"}</h2>
               </div>
               <Link href={`/admin/programme/jours/${index}`} className={adminButton}>
                 Modifier

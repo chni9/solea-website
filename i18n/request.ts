@@ -37,6 +37,7 @@ const empty = {
     submit: "",
     privacy: "",
     success: "",
+    saveFailed: "",
     required: "",
     emailInvalid: "",
     phoneInvalid: "",

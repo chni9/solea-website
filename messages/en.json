@@ -42,8 +42,9 @@
     "message": "What you hope for (optional)",
     "messagePlaceholder": "Memory, sleep, mobility, preferred dates",
     "submit": "Receive the programme",
-    "privacy": "Your details are used only to prepare our reply. Online sending is not open yet.",
-    "success": "Thank you. Your message stays on this page: automatic sending is not connected yet. To be contacted, write to contact@solea-longevity.com.",
+    "privacy": "Your details are used only to prepare our reply.",
+    "success": "Thank you. Your request is saved. We will read it and reply.",
+    "saveFailed": "The request could not be saved. Try again.",
     "required": "This field is required.",
     "emailInvalid": "Enter a valid email address.",
     "phoneInvalid": "Enter a phone number."

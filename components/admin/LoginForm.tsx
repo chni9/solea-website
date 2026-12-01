@@ -10,7 +10,7 @@ export function LoginForm() {
   return (
     <form action={action} className="grid gap-4">
       <label className="grid gap-2">
-        <span className="font-label text-[0.72rem] font-semibold uppercase tracking-[0.14em] text-muted">Mot de passe</span>
+        <span className="label text-muted">Mot de passe</span>
         <input
           className="min-h-11 rounded-md border border-line bg-white px-4 py-3 text-lg"
           type="password"
@@ -19,7 +19,7 @@ export function LoginForm() {
           required
         />
       </label>
-      {state.error ? <p className="text-lg text-clay-deep">{state.error}</p> : null}
+      {state.error ? <p className="text-lg text-clay">{state.error}</p> : null}
       <button className={adminButton} type="submit" disabled={pending}>
         Entrer
       </button>

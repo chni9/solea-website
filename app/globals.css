@@ -3,22 +3,77 @@
 @theme {
   --font-display: var(--font-playfair), Georgia, "Times New Roman", serif;
   --font-sans: var(--font-source), "Segoe UI", sans-serif;
-  --font-label: var(--font-montserrat), "Segoe UI", sans-serif;
 
-  --color-cream: #fdfaf3;
-  --color-sand: #f6efe1;
-  --color-line: #eae0cd;
-  --color-sage: #3f5745;
-  --color-sage-deep: #42594a;
-  --color-sage-soft: #6c8a70;
-  --color-sage-mist: #e7efe3;
-  --color-ink: #3a3d3a;
-  --color-muted: #5c584f;
-  --color-brand: #2166a5;
-  --color-sky: #7eb6de;
-  --color-action: #2e6da0;
-  --color-clay: #c96736;
-  --color-clay-deep: #b0552b;
+  --color-ivory: #fbf8f2;
+  --color-sand: #f3ebdd;
+  --color-line: #e4d9c7;
+  --color-ink: #2a2a28;
+  --color-muted: #5c5850;
+  --color-brand: #1f4e79;
+  --color-brand-deep: #173b5c;
+  --color-brand-mist: #dce5ee;
+  --color-clay: #b5552b;
+  --color-field: #8a8378;
+}
+
+@utility label {
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+@utility measure {
+  max-width: 680px;
+}
+
+@utility section-y {
+  padding-block: 72px;
+
+  @media (width >= 900px) {
+    padding-block: 120px;
+  }
+}
+
+@utility title-1 {
+  font-family: var(--font-display);
+  font-size: 2.25rem;
+  font-weight: 400;
+  line-height: 1.15;
+  max-width: 900px;
+
+  @media (width >= 900px) {
+    font-size: 3.5rem;
+  }
+}
+
+@utility title-2 {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 400;
+  line-height: 1.15;
+  max-width: 900px;
+
+  @media (width >= 900px) {
+    font-size: 2.75rem;
+  }
+}
+
+@utility title-3 {
+  font-family: var(--font-display);
+  font-size: 1.375rem;
+  font-weight: 400;
+  line-height: 1.25;
+
+  @media (width >= 900px) {
+    font-size: 1.625rem;
+  }
+}
+
+@utility photo-tone {
+  filter: saturate(0.85) sepia(0.08);
 }
 
 @layer base {
@@ -27,15 +82,27 @@
   }
 
   body {
-    background-color: var(--color-cream);
+    background-color: var(--color-ivory);
     color: var(--color-ink);
     font-size: 1.125rem;
-    line-height: 1.65;
+    font-weight: 400;
+    line-height: 1.6;
+
+    @media (width >= 900px) {
+      font-size: 1.1875rem;
+    }
   }
 
   ::selection {
-    background: #d7e6c9;
-    color: var(--color-sage-deep);
+    background: var(--color-brand-mist);
+    color: var(--color-brand-deep);
+  }
+
+  .more-link,
+  .prose-links a {
+    text-decoration-line: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.22em;
   }
 
   :focus-visible {
@@ -70,12 +137,6 @@
   }
 }
 
-@media (min-width: 900px) {
-  .capacity-step {
-    margin-left: calc(var(--step) * 1.35rem);
-  }
-}
-
 @media (prefers-reduced-motion: no-preference) {
   .rise {
     animation: rise 760ms cubic-bezier(0.32, 0.72, 0, 1) both;
@@ -101,56 +162,10 @@
     transform: scale(1.03);
   }
 
-  .lift {
-    transition:
-      transform 650ms cubic-bezier(0.32, 0.72, 0, 1),
-      box-shadow 650ms cubic-bezier(0.32, 0.72, 0, 1);
-  }
-
-  .lift:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 18px 36px -30px rgba(66, 89, 74, 0.6);
-  }
-
   .btn-motion:hover {
     transform: translateY(-1px);
   }
 
-  .nav-link,
-  .more-link {
-    background-image: linear-gradient(currentColor, currentColor);
-    background-position: 0 100%;
-    background-repeat: no-repeat;
-    background-size: 0 1px;
-    transition:
-      background-size 450ms cubic-bezier(0.32, 0.72, 0, 1),
-      color 450ms cubic-bezier(0.32, 0.72, 0, 1);
-  }
-
-  .nav-link:hover,
-  .group:hover .more-link,
-  .more-link:hover {
-    background-size: 100% 1px;
-  }
-
-  .row-hover {
-    transition: background-color 450ms cubic-bezier(0.32, 0.72, 0, 1);
-  }
-
-  .row-hover:hover {
-    background-color: color-mix(in srgb, var(--color-sand) 72%, transparent);
-  }
-
-  .step {
-    transition:
-      transform 650ms cubic-bezier(0.32, 0.72, 0, 1),
-      box-shadow 650ms cubic-bezier(0.32, 0.72, 0, 1);
-  }
-
-  .step:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 14px 28px -24px rgba(66, 89, 74, 0.55);
-  }
 
   .logo-link {
     transition: opacity 400ms cubic-bezier(0.32, 0.72, 0, 1);

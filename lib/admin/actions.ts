@@ -2,10 +2,18 @@
 
 import {revalidatePath} from "next/cache";
 import {redirect, unstable_rethrow} from "next/navigation";
-import type {Catalog, Day, Pole} from "@/content/types";
+import {homeBlockIds, type Catalog, type Day, type HomeBlockId, type Pole} from "@/content/types";
 import {parseCatalog, parseChrome} from "@/lib/content/parse";
 import {uniqueSlug, slugify} from "@/lib/content/slug";
-import {deletePhoto, insertPhoto, readDocuments, replacePhoto, saveCatalogs, saveChrome} from "@/lib/content/store";
+import {
+  deletePhoto,
+  insertPhoto,
+  readDocuments,
+  replacePhoto,
+  saveCatalogs,
+  saveChrome,
+  updatePhotoDetails,
+} from "@/lib/content/store";
 import {clearSession, requireSession, writeSession} from "@/lib/auth/session";
 import {hashPassword, verifyPassword} from "@/lib/auth/password";
 import {ensureReady} from "@/lib/db/schema";
@@ -176,6 +184,7 @@ export async function addPole() {
     capacity: "",
     photoCaption: "",
     photoId: null,
+    formerSlugs: [],
   };
   const english: Pole = {...french, title: "", photoCaption: ""};
   data.fr.poles.push(french);
@@ -203,6 +212,47 @@ export async function removePole(formData: FormData) {
   if (!saved.ok) redirect("/admin/poles?erreur=1");
   revalidatePath("/", "layout");
   redirect("/admin/poles");
+}
+
+function blockId(value: FormDataEntryValue | null): HomeBlockId | null {
+  return homeBlockIds.find((id) => id === value) ?? null;
+}
+
+async function saveBlocks(change: (blocks: Catalog["blocks"]) => boolean) {
+  await requireSession();
+  const data = await readDocuments();
+  if (!data) redirect("/admin/accueil?erreur=1");
+  const blocks = structuredClone(data.fr.blocks);
+  if (change(blocks)) {
+    data.fr.blocks = blocks;
+    data.en.blocks = structuredClone(blocks);
+    const saved = await saveCatalogs(data.fr, data.en);
+    if (!saved.ok) redirect("/admin/accueil?erreur=1");
+    revalidatePath("/", "layout");
+  }
+  redirect("/admin/accueil");
+}
+
+export async function moveBlock(formData: FormData) {
+  const id = blockId(formData.get("id"));
+  const direction = Number(formData.get("direction"));
+  await saveBlocks((blocks) => {
+    const index = blocks.findIndex((block) => block.id === id);
+    const target = index + direction;
+    if (index < 0 || target < 0 || target >= blocks.length) return false;
+    swap(blocks, index, target);
+    return true;
+  });
+}
+
+export async function toggleBlock(formData: FormData) {
+  const id = blockId(formData.get("id"));
+  await saveBlocks((blocks) => {
+    const block = blocks.find((item) => item.id === id);
+    if (!block) return false;
+    block.visible = !block.visible;
+    return true;
+  });
 }
 
 export async function addDay() {
@@ -275,6 +325,24 @@ export async function replaceAlbumPhoto(_prev: FormState, formData: FormData): P
   if (!replaced.ok) return {error: replaced.error};
   revalidatePath("/", "layout");
   return {notice: "La photo est remplacée partout où elle est utilisée."};
+}
+
+export async function saveAlbumPhotoDetails(_prev: FormState, formData: FormData): Promise<FormState> {
+  await requireSession();
+  const id = String(formData.get("id") ?? "");
+  const focus = (key: string) => {
+    const value = Number(formData.get(key));
+    return Number.isFinite(value) ? Math.min(100, Math.max(0, Math.round(value))) : 50;
+  };
+  const saved = await updatePhotoDetails(id, {
+    altFr: String(formData.get("altFr") ?? "").trim().slice(0, 300),
+    altEn: String(formData.get("altEn") ?? "").trim().slice(0, 300),
+    focusX: focus("focusX"),
+    focusY: focus("focusY"),
+  });
+  if (!saved.ok) return {error: saved.error};
+  revalidatePath("/", "layout");
+  return {notice: "Enregistré. Le site est à jour."};
 }
 
 export async function removeAlbumPhoto(formData: FormData) {
@@ -351,8 +419,8 @@ function applyCatalog(
   sliceEn: Slice,
 ): {fr: Catalog; en: Catalog} | {error: string} {
   if (target === "hero") {
-    fr.hero = sliceFr as Catalog["hero"];
-    en.hero = sliceEn as Catalog["hero"];
+    fr.hero = {...fr.hero, ...(sliceFr as Partial<Catalog["hero"]>)};
+    en.hero = {...en.hero, ...(sliceEn as Partial<Catalog["hero"]>)};
   } else if (target === "stats") {
     fr.stats = sliceFr.items as Catalog["stats"];
     en.stats = sliceEn.items as Catalog["stats"];
@@ -366,14 +434,14 @@ function applyCatalog(
     fr.stay = sliceFr as Catalog["stay"];
     en.stay = sliceEn as Catalog["stay"];
   } else if (target === "technology") {
-    fr.technology = sliceFr as Catalog["technology"];
-    en.technology = sliceEn as Catalog["technology"];
+    fr.technology = {...fr.technology, ...(sliceFr as Partial<Catalog["technology"]>)};
+    en.technology = {...en.technology, ...(sliceEn as Partial<Catalog["technology"]>)};
   } else if (target === "tunisia") {
     fr.tunisia = sliceFr as Catalog["tunisia"];
     en.tunisia = sliceEn as Catalog["tunisia"];
   } else if (target === "trust") {
-    fr.trust = sliceFr as Catalog["trust"];
-    en.trust = sliceEn as Catalog["trust"];
+    fr.trust = {...fr.trust, ...(sliceFr as Partial<Catalog["trust"]>)};
+    en.trust = {...en.trust, ...(sliceEn as Partial<Catalog["trust"]>)};
   } else if (target === "team") {
     fr.team = sliceFr as Catalog["team"];
     en.team = sliceEn as Catalog["team"];
@@ -421,8 +489,12 @@ function applyCatalog(
     if (fr.poles.some((pole, item) => pole.slug === slug && item !== index)) {
       return {error: "Cette adresse est déjà utilisée."};
     }
-    fr.poles[index] = {...(sliceFr as unknown as Pole), slug};
-    en.poles[index] = {...(sliceEn as unknown as Pole), slug};
+    const previous = fr.poles[index].slug;
+    const formerSlugs = [...fr.poles[index].formerSlugs, previous].filter(
+      (item, position, all) => item !== slug && all.indexOf(item) === position,
+    );
+    fr.poles[index] = {...(sliceFr as unknown as Pole), slug, formerSlugs};
+    en.poles[index] = {...(sliceEn as unknown as Pole), slug, formerSlugs};
   } else {
     return {error: failed};
   }

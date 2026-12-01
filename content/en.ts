@@ -14,7 +14,7 @@ export const en: SourceCatalog = {
     facts: ["Tunisia", "12 days", "From age 65"],
     title: "Twelve days in Tunisia for a cognitive and physical awakening",
     lede: "A geriatric assessment on arrival, five areas of care each day, and measured results on departure.",
-    primary: "Contact",
+    primary: "Receive the programme",
     secondary: "The programme",
     photoCaption: "Les Orangers, Hammamet",
   },

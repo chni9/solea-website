@@ -24,17 +24,17 @@ On a seeded database, add the pole in `/admin`. The steps below change the seed 
 3. Add the media id to `mediaIds` and to `mediaFiles` (`null` until a file exists).
 4. `generateStaticParams` in `app/[locale]/poles/[slug]/page.tsx` picks up `poleSlugs`.
 
-`getPole` calls `notFound()` for an unknown slug.
+`getPole` redirects a slug found in a pole's `formerSlugs` (308) and calls `notFound()` for any other unknown slug. Renaming a pole in `/admin` appends the old slug to `formerSlugs`.
+
+## Home blocks
+
+`catalog.blocks` holds the order and visibility of the home blocks, the same array in both locales. `/admin/accueil` moves and hides them. `parseCatalog` fills a missing or partial list with the default order, all visible, so a new block id only needs adding to `homeBlockIds` and `blockViews`.
 
 ## Photos
 
-Put the file in `public/media/` and set the path in `content/media.ts`:
+On a seeded database, photos live in the album at `/admin/photos`. Each one has a French and an English alt text and a focal point (`photos.alt_fr`, `alt_en`, `focus_x`, `focus_y`). A slot with no photo shows the sand frame. Do not point a slot at a generated face.
 
-```ts
-"hero-coast": "/media/hero-coast.jpg",
-```
-
-`null` keeps the sage frame and the caption. Do not point a slot at a generated face.
+For the seed, put the file in `public/media/` and set the path in `content/media.ts`.
 
 ## Strings for client components
 

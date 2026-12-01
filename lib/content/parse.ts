@@ -1,4 +1,4 @@
-import type {Catalog, Chrome, Day, Phase, Pole, Session, TeamMember} from "@/content/types";
+import {homeBlockIds, type Catalog, type Chrome, type Day, type HomeBlock, type Phase, type Pole, type Session, type TeamMember} from "@/content/types";
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
@@ -85,6 +85,7 @@ export function parseCatalog(value: unknown): Catalog | null {
 
   return {
     meta,
+    blocks: parseBlocks(value.blocks),
     hero: {...heroBase, facts, photoId: photo(value.hero.photoId)},
     stats,
     method,
@@ -146,6 +147,7 @@ export function parseChrome(value: unknown): Chrome | null {
     "submit",
     "privacy",
     "success",
+    "saveFailed",
     "required",
     "emailInvalid",
     "phoneInvalid",
@@ -174,6 +176,20 @@ function objects<K extends string>(value: unknown, keys: K[]) {
     items.push(parsed);
   }
   return items;
+}
+
+function parseBlocks(value: unknown): HomeBlock[] {
+  const stored = Array.isArray(value) ? value.filter(isRecord) : [];
+  const blocks: HomeBlock[] = [];
+  for (const item of stored) {
+    const id = homeBlockIds.find((known) => known === item.id);
+    if (!id || blocks.some((block) => block.id === id)) continue;
+    blocks.push({id, visible: item.visible !== false});
+  }
+  for (const id of homeBlockIds) {
+    if (!blocks.some((block) => block.id === id)) blocks.push({id, visible: true});
+  }
+  return blocks;
 }
 
 function parseMethod(value: unknown) {
@@ -262,7 +278,8 @@ function parsePoles(value: unknown) {
       if (!parsed) return null;
       sessions.push(parsed);
     }
-    poles.push({...base, sessions, photoId: photo(item.photoId)});
+    const formerSlugs = strings(item.formerSlugs) ?? [];
+    poles.push({...base, sessions, photoId: photo(item.photoId), formerSlugs});
   }
   return poles;
 }
