@@ -32,7 +32,13 @@ export async function removeImage(filename: string) {
 }
 
 export async function readStoredImage(filename: string) {
-  const bytes = await readFile(path.join(/*turbopackIgnore: true*/ mediaDir(), path.basename(filename)));
+  const bytes = await readFile(path.join(/*turbopackIgnore: true*/ mediaDir(), path.basename(filename))).catch(
+    (error: NodeJS.ErrnoException) => {
+      if (error.code === "ENOENT") return null;
+      throw error;
+    },
+  );
+  if (!bytes) return null;
   const sniffed = sniff(bytes);
   if (!sniffed) return null;
   return {bytes, mime: sniffed.mime};

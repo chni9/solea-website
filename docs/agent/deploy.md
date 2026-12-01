@@ -5,8 +5,9 @@
 
 ## Target
 
-- Host: Coolify on **syskern vps** (`51.195.90.157`)
-- Project: **Perso Yassine**
+- Host: Coolify server **boldys main** (`51.210.13.100`)
+- Project: **Solea**, application `solea-website:main`, branch `main`
+- A push to `main` triggers the deployment through the GitHub webhook
 - Temporary public URL: `https://solea.boldys.ai`
 - Git: `chni9/solea-website`, build pack **Dockerfile**, port **3000**
 - Stack: Next.js `output: "standalone"` → `node server.js`
@@ -30,12 +31,12 @@
 
 ## Persistent storage
 
-Mount a Coolify volume on `/app/data/media`. Photos uploaded in `/admin` live there, outside the image. Redeploys must not wipe that path.
+Mount a Coolify volume on `/app/data/media`. Photos uploaded in `/admin` live there, outside the image. Without it, every redeploy starts a fresh container and the photo files are lost while their rows stay in Postgres: `/media/<id>` then answers 404 and the site shows broken images. This happened on 2026-12-01. Check `list_storages` before any deploy.
 
 ## Coolify checklist
 
-1. DNS A record: `solea.boldys.ai` → `51.195.90.157`
-2. Create a PostgreSQL resource in Perso Yassine on syskern
+1. DNS A record: `solea.boldys.ai` → `51.210.13.100`
+2. Create a PostgreSQL resource in the Solea project
 3. Create the application from the Git repo, Dockerfile build pack, FQDN `https://solea.boldys.ai`, port `3000`
 4. Set the env vars above; wire `DATABASE_URL` to the database
 5. Add the persistent storage mount to `/app/data/media`

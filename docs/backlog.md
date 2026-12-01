@@ -27,5 +27,5 @@ Work that is real, and not part of the first public pages. Do not invent the mis
 ## Release
 
 - Temporary domain `https://solea.boldys.ai` with `metadataBase` set. Swap to the final domain later.
-- Host: Coolify on syskern (Perso Yassine). See `docs/agent/deploy.md`.
+- Host: Coolify on boldys main, project Solea. See `docs/agent/deploy.md`.
 - Calendar of sessions, still without a public price unless one is provided.
