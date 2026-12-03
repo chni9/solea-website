@@ -166,3 +166,18 @@ export function setPath(root: unknown, path: string, value: unknown) {
   if (Array.isArray(cursor)) cursor[Number(last)] = value;
   else if (cursor && typeof cursor === "object") (cursor as Bag)[last] = value;
 }
+
+/** Keeps only the fields a form or a tool can change. Stored fields the site no longer shows stay out of sight. */
+export function projectSlice(fields: FieldSchema[], value: unknown): Slice {
+  const source = asRecord(value) ?? {};
+  const projected: Slice = {};
+  for (const field of fields) {
+    const current = source[field.key];
+    if (field.kind === "object") projected[field.key] = projectSlice(field.fields, current);
+    else if (field.kind === "list") projected[field.key] = (asArray(current) ?? []).map((item) => projectSlice(field.fields, item));
+    else if (field.kind === "photo") projected[field.key] = typeof current === "string" && current ? current : null;
+    else if (field.kind === "strings") projected[field.key] = stringList(current) ?? [];
+    else projected[field.key] = asString(current);
+  }
+  return projected;
+}

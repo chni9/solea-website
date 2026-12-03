@@ -37,7 +37,7 @@ import {
   tunisiaSchema,
   type FieldSchema,
 } from "./schema";
-import {normalizeSlice, type Slice} from "./validate";
+import {normalizeSlice, projectSlice, type Slice} from "./validate";
 
 export const failed = "L'enregistrement n'a pas abouti. Le site n'a pas changé. Réessayez.";
 export const unavailable = "La base est indisponible. Réessayez dans un instant.";
@@ -114,6 +114,14 @@ export function readSlice(data: Documents, target: string, extra: string): {fr: 
   const home = homeSection(target);
   if (!home) return null;
   return {fr: {...pickHome(data.fr, home.id)}, en: {...pickHome(data.en, home.id)}};
+}
+
+/** What a reader of the API sees: the current content, reduced to the fields that can be edited. */
+export function editableSlice(data: Documents, target: string, extra: string): {fr: Slice; en: Slice} | null {
+  const slice = readSlice(data, target, extra);
+  const fields = schemaFor(target);
+  if (!slice || !fields) return null;
+  return {fr: projectSlice(fields, slice.fr), en: projectSlice(fields, slice.en)};
 }
 
 export async function saveSection(

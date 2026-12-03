@@ -18,7 +18,7 @@ import {
   movePole,
   passwordEpoch,
   patchSection,
-  readSlice,
+  editableSlice,
   removePhoto,
   replacePhotoFile,
   setBlockVisible,
@@ -191,7 +191,7 @@ async function overview() {
 async function getSection({params}: Context) {
   if (!sectionIds.has(params.id)) return json({error: "Cette section n'existe pas."}, 404);
   const data = await documents();
-  const slice = readSlice(data, params.id, "");
+  const slice = editableSlice(data, params.id, "");
   if (!slice) return json({error: "Cette section n'existe pas."}, 404);
   const section = sections.find((item) => item.id === params.id);
   return json({id: params.id, title: section?.title, fr: slice.fr, en: slice.en});
@@ -213,12 +213,10 @@ async function getPole({params}: Context) {
       404,
     );
   }
-  const slice = readSlice(data, "pole", params.slug);
+  const slice = editableSlice(data, "pole", params.slug);
   if (!slice) return json({error: "Ce pôle n'existe pas."}, 404);
-  const {formerSlugs, ...fr} = slice.fr;
-  const en = {...slice.en};
-  delete en.formerSlugs;
-  return json({slug: params.slug, position: index + 1, path: `/poles/${params.slug}`, formerSlugs, fr, en});
+  const {formerSlugs} = data.fr.poles[index];
+  return json({slug: params.slug, position: index + 1, path: `/poles/${params.slug}`, formerSlugs, fr: slice.fr, en: slice.en});
 }
 
 function optionalPosition(body: Record<string, unknown>) {
@@ -249,7 +247,7 @@ async function movePoleRoute({request, params}: Context) {
 async function listDays() {
   const data = await documents();
   return json({
-    days: data.fr.days.map((day, index) => ({number: index + 1, fr: day, en: data.en.days[index]})),
+    days: data.fr.days.map((_day, index) => ({number: index + 1, ...editableSlice(data, "day", String(index))})),
   });
 }
 
