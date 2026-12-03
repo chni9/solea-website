@@ -44,10 +44,10 @@ Mount a Coolify volume on `/app/data/media`. Photos uploaded in `/admin` live th
 
 ## MCP service (Assistant IA)
 
-A second Coolify application in the same project, from the same repository and branch.
+A second Coolify application in the same project, from the same repository and branch: `solea-mcp` (`ioiso7kpx30wng7haykyig9h`), created on 2026-12-03 through the `yassine-perso` GitHub App, like the site.
 
-- Build pack **Dockerfile**, Dockerfile location `/Dockerfile.mcp`, base directory `/`
-- Domain `https://mcp.solea.boldys.ai:8001` (container port after the colon)
+- Build pack **Dockerfile**, Dockerfile location `/Dockerfile.mcp`, base directory `/`, exposed port `8001`
+- Domain `https://mcp.solea.boldys.ai`, port 8001. Coolify adds a `www.` twin and an `sslip.io` address on creation: remove both, the `www.` host has no DNS and can block the certificate
 - DNS A record `mcp.solea.boldys.ai` → `51.210.13.100` (OVH zone `boldys.ai`)
 - A push to `main` rebuilds both applications
 
