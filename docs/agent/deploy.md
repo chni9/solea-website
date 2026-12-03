@@ -42,6 +42,35 @@ Mount a Coolify volume on `/app/data/media`. Photos uploaded in `/admin` live th
 5. Add the persistent storage mount to `/app/data/media`
 6. Deploy, then check `/`, `/programme`, one pole page, `/en`, and `/admin`
 
+## MCP service (Assistant IA)
+
+A second Coolify application in the same project, from the same repository and branch.
+
+- Build pack **Dockerfile**, Dockerfile location `/Dockerfile.mcp`, base directory `/`
+- Domain `https://mcp.solea.boldys.ai:8001` (container port after the colon)
+- DNS A record `mcp.solea.boldys.ai` → `51.210.13.100` (OVH zone `boldys.ai`)
+- A push to `main` rebuilds both applications
+
+| Var | App | Notes |
+|---|---|---|
+| `MCP_API_SECRET` | both | Same value in the site and the MCP service, 64 random hex characters |
+| `MCP_PUBLIC_URL` | both | `https://mcp.solea.boldys.ai`. The site shows it on `/admin/assistant` |
+| `DATABASE_URL` | MCP | Same database as the site. The service creates its `mcp_*` tables |
+| `SOLEA_SITE_URL` | MCP | `https://solea.boldys.ai` |
+
+Without `MCP_API_SECRET`, the site's `/api/admin/*` answers 503 and `/admin/assistant` says the access is off.
+
+Checks after a deploy:
+
+```bash
+curl -s https://mcp.solea.boldys.ai/sante
+curl -s https://mcp.solea.boldys.ai/.well-known/oauth-authorization-server
+curl -si -X POST https://mcp.solea.boldys.ai/mcp -H 'content-type: application/json' -d '{}' | grep -i www-authenticate
+curl -s -o /dev/null -w "%{http_code} %{redirect_url}\n" -H "Accept: text/html" https://mcp.solea.boldys.ai/mcp
+```
+
+The issuer must read `https://mcp.solea.boldys.ai`, without a trailing slash.
+
 ## Local image smoke test
 
 ```bash

@@ -71,3 +71,13 @@ Adresses : renommer un pôle garde l'ancienne adresse dans `formerSlugs`, qui re
 
 Non fait, hors code : changer le mot de passe de l'admin (page `/admin/mot-de-passe`), la photo officielle de l'hôtel Alhambra, l'envoi des demandes par e-mail (pas d'adresse Soléa ni de fournisseur choisis).
 
+
+## 2026-12-02 · [T] · Assistant IA par MCP
+
+Claude peut modifier le site par un serveur MCP distant, connecté en OAuth avec le mot de passe de l'admin. Choix suivis : le gabarit `kamka-mcp-creation`.
+
+Service à part dans `mcp/` (Express, SDK officiel `@modelcontextprotocol/sdk`), sur son sous-domaine `mcp.solea.boldys.ai`, image `Dockerfile.mcp`. Il n'écrit jamais le contenu : chaque outil appelle l'API interne du site (`/api/admin/*`), qui passe par `lib/admin/operations.ts`, la même couche que les formulaires de `/admin`. Les règles (champs obligatoires, deux langues de même longueur, anciennes adresses de pôle) restent donc à un seul endroit.
+
+Le service signe un jeton court (HMAC, `MCP_API_SECRET`, une minute) pour chaque appel. Le jeton porte l'« époque » du mot de passe (`settings.updated_at`). Changer le mot de passe invalide toutes les connexions d'assistant. Le service garde ses propres tables (`mcp_clients`, `mcp_grants`, `mcp_tickets`) dans la même base, jetons stockés hachés.
+
+Les outils sont des gestes, pas des tables : une mise à jour par section, avec un schéma généré depuis `lib/admin/schema.ts`. Pas d'outil pour le mot de passe. Les suppressions (pôle, jour, photo) existent et demandent confirmation dans la conversation.

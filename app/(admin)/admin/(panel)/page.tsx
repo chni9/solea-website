@@ -8,6 +8,7 @@ const entries = [
   {href: "/admin/poles", title: "Les pôles", hint: "Chaque fiche, et les textes communs."},
   {href: "/admin/textes", title: "Menu, pied de page et formulaire", hint: "Les textes présents sur toutes les pages."},
   {href: "/admin/photos", title: "Photos", hint: "L'album des photos du site."},
+  {href: "/admin/assistant", title: "Assistant IA", hint: "Connecter Claude pour modifier le site en conversation."},
   {href: "/admin/mot-de-passe", title: "Mot de passe", hint: "Changer le mot de passe d'entrée."},
 ];
 

@@ -34,6 +34,9 @@ Exact versions live in `package.json`. Never add a dependency without updating i
 
 - `app/[locale]/` — routes: `/`, `/programme`, `/poles/[slug]`, inside the `(public)` group
 - `app/(admin)/admin` — content backoffice
+- `lib/admin/operations.ts` — every admin gesture, shared by the `/admin` forms and the internal API
+- `app/api/admin` — internal API for the MCP service only (signed service token)
+- `mcp/`, `Dockerfile.mcp` — MCP service for Claude, OAuth, on its own subdomain. Playbook: `docs/agent/mcp.md`
 - `components/home`, `components/pages` — page views
 - `components/site` — header, footer
 - `components/contact/ContactForm.tsx` — saves the request for `/admin/messages`. No email.
